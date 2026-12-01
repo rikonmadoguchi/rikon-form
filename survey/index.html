@@ -122,7 +122,7 @@ input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47
   <div class="sched" id="sched">
    <div class="lb">個別面談の日程</div>
    <div class="dt" id="schedDate"></div><div class="tm" id="schedTime"></div>
-   <div class="nt"><p>ご入力のメールアドレス宛に、確認のメールをお送りしました。オンライン面談のURLは、メールに記載しています。</p><p>メールが届かない場合は、迷惑メールフォルダもご確認ください。</p></div>
+   <div class="nt"><p id="ntA">ご入力のメールアドレス宛に、確認のメールをお送りしました。オンライン面談のURLは、メールに記載しています。</p><p>メールが届かない場合は、迷惑メールフォルダもご確認ください。</p></div>
   </div>
  </div>
 </div>
@@ -248,7 +248,10 @@ async function submit(){
  if(missing.length){sm.style.display="block";sm.textContent="未入力、または確認が必要な項目があります";missing[0].scrollIntoView({behavior:"smooth",block:"center"});return;}
  sm.style.display="none";busy=true;const b=$("submit");b.disabled=true;b.textContent="送信中…（そのままお待ちください）";setSending(true);
  try{
-  if(a.next===MEETING){
+  if(a.next===MEETING&&picked==="__none"){
+   const note=(($("noneNote")||{}).value||"").trim();
+   a.slotNone=true;a.slotNote=note;a.slotLabel="候補日が合わない（個別に調整希望）"+(note?"："+note:"");
+  }else if(a.next===MEETING){
    const r=await fetch(GAS_URL+"?action=book&slot="+enc(picked)+"&name="+enc(a.name)+"&company="+enc(a.company)+"&email="+enc(a.email));
    const j=await r.json();
    if(!j.ok){
@@ -259,7 +262,8 @@ async function submit(){
   }
   await fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({formType:"survey",answers:a})});
   setSending(false);$("form-area").style.display="none";$("bar").style.display="none";$("done").style.display="block";window.scrollTo(0,0);
-  if(a.slotLabel){const m=a.slotLabel.match(/^(.*）)(.*)$/);$("schedDate").textContent=m?m[1]:a.slotLabel;$("schedTime").textContent=m?m[2]:"";$("sched").style.display="block";}
+  if(a.slotNone){$("schedDate").textContent="個別に日程を調整します";$("schedDate").style.fontSize="19px";$("schedTime").textContent="";$("ntA").textContent="ご入力のメールアドレス宛に、担当より、あらためて日程のご連絡をします。今しばらく、お待ちください。";$("sched").style.display="block";}
+  else if(a.slotLabel){const m=a.slotLabel.match(/^(.*）)(.*)$/);$("schedDate").textContent=m?m[1]:a.slotLabel;$("schedTime").textContent=m?m[2]:"";$("sched").style.display="block";}
  }catch(err){
   setSending(false);sm.style.display="block";sm.textContent="送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";b.disabled=false;b.textContent="送信する";
  }
@@ -272,21 +276,30 @@ function syncMeet(){
  box.style.display=on?"block":"none";
  if(on&&!slotsLoaded)loadSlots();
 }
+const NONE_LABEL="上記の日程では都合が合わない（後日、メールで日程を調整したい）";
+function noneHtml(){
+ return '<div style="font-size:14px;font-weight:700;margin:18px 0 8px">ご都合が合わない場合</div><div class="opts"><div class="o" data-slot="__none" data-l="" role="radio" aria-checked="false" tabindex="0"><div class="dot"></div><span class="t"><span style="display:inline-block">上記の日程では都合が合わない</span><span style="display:inline-block">（後日、メールで日程を調整したい）</span></span></div></div>'+
+ '<div id="noneWrap" style="display:none;margin-top:12px"><div class="l" style="font-size:14px"><span class="opt">任意</span>ご都合のよい曜日・時間帯があれば、ご記入ください</div><textarea id="noneNote" style="min-height:84px" placeholder="例）平日の午前中、水曜の夜 など"></textarea></div>';
+}
 async function loadSlots(){
  const box=$("slotBox");picked=null;pickedLabel="";slotsLoaded=true;
  box.innerHTML='<p style="font-size:14px;color:var(--sub)">日程を読み込んでいます…</p>';
  try{
   const r=await fetch(GAS_URL+"?action=slots");const j=await r.json();
-  if(!j.slots||!j.slots.length){box.innerHTML='<p style="font-size:14px">現在、お選びいただける日程がありません。<br>お手数ですが、「その他」の欄などにご希望をご記入いただくか、担当よりのご連絡をお待ちください。</p>';return;}
-  const days={};j.slots.forEach(s=>{(days[s.date]=days[s.date]||{label:s.dateLabel,items:[]}).items.push(s);});
-  let h='';Object.keys(days).forEach(d=>{
-   h+='<div style="font-size:14px;font-weight:700;margin:14px 0 8px">'+esc(days[d].label)+'</div><div class="opts">';
-   days[d].items.forEach(s=>{h+='<div class="o" data-slot="'+esc(s.id)+'" data-l="'+esc(s.dateLabel+s.time)+'" role="radio" aria-checked="false" tabindex="0"><div class="dot"></div><span class="t">'+esc(s.time)+'</span></div>';});
-   h+='</div>';
-  });
-  box.innerHTML=h;
+  let h='';
+  if(!j.slots||!j.slots.length){
+   h='<p style="font-size:14px">現在、お選びいただける日程がありません。<br>下の項目を選んでいただければ、担当より、あらためてご連絡します。</p>';
+  }else{
+   const days={};j.slots.forEach(s=>{(days[s.date]=days[s.date]||{label:s.dateLabel,items:[]}).items.push(s);});
+   Object.keys(days).forEach(d=>{
+    h+='<div style="font-size:14px;font-weight:700;margin:14px 0 8px">'+esc(days[d].label)+'</div><div class="opts">';
+    days[d].items.forEach(s=>{h+='<div class="o" data-slot="'+esc(s.id)+'" data-l="'+esc(s.dateLabel+s.time)+'" role="radio" aria-checked="false" tabindex="0"><div class="dot"></div><span class="t">'+esc(s.time)+'</span></div>';});
+    h+='</div>';
+   });
+  }
+  box.innerHTML=h+noneHtml();
   box.querySelectorAll(".o[data-slot]").forEach(el=>{
-   const pick=()=>{picked=el.dataset.slot;pickedLabel=el.dataset.l;box.querySelectorAll(".o[data-slot]").forEach(x=>{const on=x===el;x.classList.toggle("sel",on);x.setAttribute("aria-checked",on);});$("meetBox").classList.remove("bad");};
+   const pick=()=>{picked=el.dataset.slot;pickedLabel=el.dataset.l;box.querySelectorAll(".o[data-slot]").forEach(x=>{const on=x===el;x.classList.toggle("sel",on);x.setAttribute("aria-checked",on);});$("noneWrap").style.display=(picked==="__none")?"block":"none";$("meetBox").classList.remove("bad");};
    el.addEventListener("click",pick);el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();pick();}});
   });
  }catch(e){box.innerHTML='<p style="font-size:14px">日程を読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてください。</p>';}
