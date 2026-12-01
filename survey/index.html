@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【りこんの窓口 説明会】アンケート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F3;--ink:#1F2A3C;--sub:#5B6676;--orange:#E8A33D;--teal:#2F7A92;--line:#E6DFD3;--card:#fff;--err:#C0392B;--grad:linear-gradient(135deg,#E8A33D 0%,#2F7A92 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans JP","Hiragino Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;
+ background-image:radial-gradient(520px 380px at 100% 0%,rgba(232,163,61,.16),transparent 70%),radial-gradient(520px 420px at 0% 100%,rgba(47,122,146,.12),transparent 70%);background-attachment:fixed}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 120px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font-size:20px;font-weight:900;letter-spacing:.04em}
+.hero{background:var(--card);border-radius:28px;padding:30px 24px;box-shadow:0 8px 30px rgba(31,42,60,.08);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--grad)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);border:1.5px solid var(--teal);border-radius:999px;padding:2px 12px;margin-bottom:12px}
+h1{font-size:24px;line-height:1.5;font-weight:900;margin-bottom:14px}
+.hero p{font-size:15px;margin-bottom:12px}
+.hero .lead{font-weight:700}
+.agenda{background:var(--bg);border-radius:16px;padding:14px 18px;margin:14px 0}
+.agenda ul{list-style:none}
+.agenda li{font-size:15px;padding-left:22px;position:relative;margin:4px 0}
+.agenda li::before{content:"";position:absolute;left:2px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--grad)}
+.meta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:4px 16px;margin-top:6px}
+.sec{margin-top:26px}
+.sec h2{font-size:17px;font-weight:900;margin:0 0 10px 4px;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:6px;height:20px;border-radius:3px;background:var(--grad)}
+.card{background:var(--card);border-radius:22px;padding:22px 20px;box-shadow:0 4px 16px rgba(31,42,60,.06)}
+.f{margin-bottom:22px}.f:last-child{margin-bottom:0}
+label.l,.l{display:block;font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.6}
+.req,.opt{font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:middle;white-space:nowrap}
+.req{background:var(--ink);color:#fff}.opt{background:#ECE6DA;color:#5B6676}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,122,146,.15)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.o{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;min-height:50px;transition:border-color .15s,background .15s}
+.o:hover{border-color:#C9BFAE}
+.o.sel{border-color:var(--teal);background:#EFF6F8}
+.o .dot{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid #C9BFAE;display:flex;align-items:center;justify-content:center}
+.o.sel .dot{border-color:var(--teal);background:var(--teal)}
+.o.sel .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.o span.t{font-size:15px;font-weight:500;flex:1}
+.o input[type=text]{margin-top:0;padding:8px 10px;font-size:15px;border-radius:10px}
+.o .otherwrap{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.o .otherwrap span.t{flex:0 0 auto;white-space:nowrap}
+.o .otherwrap input{flex:1;min-width:0;width:auto}
+.notes{font-size:14px;color:var(--ink);line-height:1.8}
+.notes ul{list-style:none}
+.notes li{padding-left:16px;position:relative;margin-bottom:10px}
+.notes li::before{content:"・";position:absolute;left:0}
+.agree{margin-top:14px}
+.err{color:var(--err);font-size:13px;font-weight:700;margin-top:6px;display:none}
+.f.bad .err{display:block}
+.f.bad input[type=text],.f.bad input[type=email],.f.bad input[type=tel],.f.bad textarea,.f.bad .o{border-color:var(--err)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(251,248,243,0))}
+.bar .in{max-width:640px;margin:0 auto}
+.btn{width:100%;border:none;border-radius:999px;background:var(--grad);color:#fff;font:inherit;font-size:17px;font-weight:900;padding:16px;cursor:pointer;box-shadow:0 8px 22px rgba(47,122,146,.3);min-height:54px}
+.btn:disabled{opacity:.6}
+.summary{color:var(--err);font-size:14px;font-weight:700;text-align:center;margin-bottom:8px;display:none;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(31,42,60,.1)}
+.done{display:none;text-align:center;padding:60px 8px}
+.done .ck{width:84px;height:84px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+.done h2{font-size:24px;font-weight:900;margin-bottom:14px}
+.done p{font-size:15px}
+.done .card{margin-top:24px;text-align:left}
+.fallback{display:none}
+@media (min-width:600px){.wrap{padding-top:44px}.hero{padding:40px 36px}h1{font-size:28px}.card{padding:28px 28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div id="form-area">
+  <div class="brand"><img src="../logo.png" alt="" onerror="this.style.display='none'"><b>りこんの窓口</b></div>
+
+  <div class="hero">
+   <span class="tag">認定パートナー説明会</span>
+   <h1>【りこんの窓口 説明会】<br>アンケート</h1>
+   <p>本日は、ご参加いただき誠にありがとうございました。</p>
+   <p class="lead">「りこんの窓口」は、単なる掲載サービスやマッチングサービスではありません。</p>
+   <p>離婚するかどうかを決める前から、必要な選択肢に出会える新しい市場を、事業者の皆さまとともにつくるサービスです。</p>
+   <p>皆さまの事業や今後の展望を伺い、認定パートナーとしての関わり方や、参画後のサポート設計に活用させていただきます。</p>
+   <div class="meta">所要時間　約1〜2分</div>
+  </div>
+
+  <form id="f" novalidate>
+   <div class="sec"><h2>ご回答者さまについて</h2><div class="card" id="g1"></div></div>
+   <div class="sec"><h2>事業について</h2><div class="card" id="g2"></div></div>
+   <div class="sec"><h2>本日の説明会について</h2><div class="card" id="g3"></div></div>
+   <div class="sec"><h2>ご紹介・ご要望</h2><div class="card" id="g4"></div></div>
+  </form>
+ </div>
+
+ <div class="done" id="done">
+  <div class="ck"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>ご回答ありがとうございました</h2>
+  <p>皆さまの専門性や事業が加わることで、<br>相談者へ届けられる選択肢はさらに広がります。<br><br>一社だけではつくれない新しい市場を、<br>認定パートナーの皆さまとともに育てていけることを<br>楽しみにしております。</p>
+  <p id="doneSlot" style="margin-top:20px;font-size:15px"></p>
+ </div>
+</div>
+
+<div class="bar" id="bar"><div class="in">
+ <div class="summary" id="summary">未入力の必須項目があります</div>
+ <button class="btn" id="submit" type="button">送信する</button>
+</div></div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxS0Zsm8tc6PhJvjwxLn5iOXCtPbEKc7akFp1tujfSjwx4q010HcFy2zW2YXVVxAuXo/exec";
+const MEETING = "認定パートナーに興味があり、個別面談を希望する";
+const OTHER = "その他";
+const GROUPS = {
+ g1:[
+  {id:"name",label:"お名前",type:"text",req:true,ph:"例）山田 太郎",ac:"name"},
+  {id:"company",label:"会社名・屋号",type:"text",req:true,ph:"例）株式会社○○",ac:"organization"},
+  {id:"email",label:"メールアドレス",type:"email",req:true,ph:"example@company.jp",ac:"email",note:"※アンケート回答完了のメールを送ります。"}
+ ],
+ g2:[
+  {id:"industry",label:"業種を教えてください",type:"check",req:true,options:["弁護士","士業（弁護士以外）","不動産・住まい","金融・保険・FP","カウンセリング・コーチング","子育て・教育・保険","健康・メンタルケア","企業向けサービス",OTHER]},
+  {id:"expect",label:"認定パートナーとして最も期待することを教えてください",type:"radio",req:true,options:["新しい顧客との接点づくり（集客）","認知度の向上","ブランディング・イメージ向上","相談対応の工数削減","他の認定パートナーとのコラボ企画","理念への共感・社会貢献",OTHER]}
+ ],
+ g3:[
+  {id:"unclear",label:"本日の説明会で、分かりにくかった点や追加で知りたいことがあれば教えてください",type:"textarea",req:false},
+  {id:"next",label:"次に希望することを教えてください",type:"radio",req:true,options:["認定パートナーに興味があり、個別面談を希望する","認定パートナーに興味があり、社内調整のうえ改めて連絡したい","認定パートナーに興味があり、継続的な情報提供を希望する","認定パートナー以外の協業に興味があり、個別面談を希望する","今回は見送る（今後のご案内は不要）",OTHER]}
+ ],
+ g4:[
+  {id:"referral",label:"他に認定パートナー候補の方をご紹介いただけますか？",type:"radio",req:false,note:"※ご紹介いただいた方が認定パートナーにご参画された場合、謝礼をお贈りします。",options:["紹介できる方がいる（差し支えなければ、次の質問の欄にお名前・会社名をご記入ください）","現時点では思い当たらない"]},
+  {id:"wish",label:"りこんの窓口と一緒に実現したいことがあれば、自由にお聞かせください",type:"textarea",req:false,note:"先ほどの質問で「紹介できる方がいる」をご選択の場合、差し支えなければ、こちらにお名前・会社名をご記入ください"}
+ ]
+};
+const state={}, other={}; let busy=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function build(){
+ Object.keys(GROUPS).forEach(gid=>{
+  const host=$(gid);
+  GROUPS[gid].forEach(q=>{
+   const f=document.createElement("div");f.className="f";f.id="f_"+q.id;
+   let h=`<div class="l"><span class="${q.req?"req":"opt"}">${q.req?"必須":"任意"}</span>${esc(q.label)}</div>`;
+   if(q.type==="radio"||q.type==="check"){
+    const ck=q.type==="check";
+    h+=`<div class="opts" role="${ck?"group":"radiogroup"}">`+q.options.map(o=>{
+      if(o===OTHER) return `<div class="o" data-q="${q.id}" data-v="${OTHER}" role="${ck?"checkbox":"radio"}" aria-checked="false" tabindex="0"><div class="dot"${ck?` style="border-radius:7px"`:""}></div><div class="otherwrap"><span class="t">その他：</span><input type="text" id="oth_${q.id}" placeholder="自由記入" aria-label="その他の内容"></div></div>`;
+      return `<div class="o" data-q="${q.id}" data-v="${esc(o)}" role="${ck?"checkbox":"radio"}" aria-checked="false" tabindex="0"><div class="dot"${ck?` style="border-radius:7px"`:""}></div><span class="t">${esc(o)}</span></div>`;
+    }).join("")+`</div>`;
+   } else if(q.type==="textarea"){
+    h+=`<textarea id="in_${q.id}" aria-label="${esc(q.label)}"></textarea>`;
+   } else {
+    h+=`<input id="in_${q.id}" type="${q.type}" placeholder="${esc(q.ph||"")}" autocomplete="${q.ac||"off"}" aria-label="${esc(q.label)}">`;
+   }
+   if(q.note) h+=`<div style="font-size:13px;color:var(--sub);margin-top:6px">${esc(q.note)}</div>`;
+   h+=`<div class="err">※ ご入力ください</div>`;
+   f.innerHTML=h;host.appendChild(f);
+  });
+ });
+ document.querySelectorAll(".o[data-q]").forEach(el=>{
+  const pick=()=>{const q=el.dataset.q,v=el.dataset.v;if(isCheck(q)){const arr=state[q]||(state[q]=[]);const i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else arr.push(v);}else state[q]=v;refresh();clearErr(q);};
+  el.addEventListener("click",pick);
+  el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();pick();}});
+ });
+ document.querySelectorAll('input[id^="oth_"]').forEach(inp=>{
+  const q=inp.id.slice(4);
+  inp.addEventListener("click",e=>e.stopPropagation());
+  inp.addEventListener("focus",()=>{setOther(q);refresh();});
+  inp.addEventListener("input",()=>{other[q]=inp.value;setOther(q);refresh();clearErr(q);});
+ });
+ document.querySelectorAll("input[id^=in_],textarea").forEach(el=>el.addEventListener("input",()=>clearErr(el.id.slice(3))));
+ const nf=$("f_next");
+ const mb=document.createElement("div");mb.className="f";mb.id="meetBox";mb.style.cssText="display:none;margin-top:-6px";
+ mb.innerHTML='<div class="l"><span class="req">必須</span>個別面談の日程をお選びください</div><div id="slotBox"></div><div class="err">※ 日程をお選びください</div>';
+ nf.after(mb);
+}
+const QS=()=>Object.values(GROUPS).flat();
+const isCheck=id=>QS().find(q=>q.id===id).type==="check";
+function setOther(q){if(isCheck(q)){const arr=state[q]||(state[q]=[]);if(arr.indexOf(OTHER)<0)arr.push(OTHER);}else state[q]=OTHER;}
+function isOn(q,v){const s=state[q];return Array.isArray(s)?s.indexOf(v)>=0:s===v;}
+function refresh(){document.querySelectorAll(".o[data-q]").forEach(el=>{const on=isOn(el.dataset.q,el.dataset.v);el.classList.toggle("sel",on);el.setAttribute("aria-checked",on);});syncMeet();}
+function clearErr(id){const f=$("f_"+id);if(f)f.classList.remove("bad");}
+function val(q){
+ if(q.type==="check"){
+  const arr=(state[q.id]||[]).filter(v=>v!==OTHER||(other[q.id]||"").trim());
+  const out=QS().find(x=>x.id===q.id).options.filter(o=>arr.indexOf(o)>=0).map(o=>o===OTHER?"その他："+(other[q.id]||"").trim():o);
+  return out.join(", ");
+ }
+ if(q.type==="radio"){const v=state[q.id];if(!v)return "";if(v===OTHER){const t=(other[q.id]||"").trim();return t?"その他："+t:"";}return v;}
+ return ($("in_"+q.id).value||"").trim();
+}
+function collect(){
+ const a={},missing=[];
+ Object.values(GROUPS).flat().forEach(q=>{
+  const v=val(q);a[q.id]=v;
+  let bad=q.req&&!v;
+  if(!bad&&q.id==="email"&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){bad=true;}
+  const f=$("f_"+q.id);f.classList.toggle("bad",bad);
+  if(bad)missing.push(f);
+ });
+ if(a.next===MEETING&&!picked){const mb=$("meetBox");mb.classList.add("bad");missing.push(mb);}
+ return {a,missing};
+}
+async function submit(){
+ if(busy)return;
+ const {a,missing}=collect();
+ const sm=$("summary");
+ if(missing.length){sm.style.display="block";sm.textContent="未入力、または確認が必要な項目があります";missing[0].scrollIntoView({behavior:"smooth",block:"center"});return;}
+ sm.style.display="none";busy=true;const b=$("submit");b.disabled=true;b.textContent="送信中...";
+ try{
+  if(a.next===MEETING){
+   const r=await fetch(GAS_URL+"?action=book&slot="+enc(picked)+"&name="+enc(a.name)+"&company="+enc(a.company)+"&email="+enc(a.email));
+   const j=await r.json();
+   if(!j.ok){
+    if(j.reason==="taken"){await loadSlots();$("meetBox").classList.add("bad");sm.style.display="block";sm.textContent="選ばれた日程は、すでに埋まりました。別の日程をお選びください。";$("meetBox").scrollIntoView({behavior:"smooth",block:"center"});b.disabled=false;b.textContent="送信する";busy=false;return;}
+    throw 0;
+   }
+   a.slotId=picked;a.slotLabel=j.label;
+  }
+  await fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({formType:"survey",answers:a})});
+  $("form-area").style.display="none";$("bar").style.display="none";$("done").style.display="block";window.scrollTo(0,0);
+  if(a.slotLabel)$("doneSlot").innerHTML="<b>個別面談の日程</b><br>"+esc(a.slotLabel)+"<br><span style=\"font-size:13px;color:var(--sub)\">確認のメールをお送りしました。オンライン面談のURLは、メールに記載しています。</span>";
+ }catch(err){
+  sm.style.display="block";sm.textContent="送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";b.disabled=false;b.textContent="送信する";
+ }
+ busy=false;
+}
+let picked=null,pickedLabel="",slotsLoaded=false;
+const enc=encodeURIComponent;
+function syncMeet(){
+ const on=state.next===MEETING,box=$("meetBox");if(!box)return;
+ box.style.display=on?"block":"none";
+ if(on&&!slotsLoaded)loadSlots();
+}
+async function loadSlots(){
+ const box=$("slotBox");picked=null;pickedLabel="";slotsLoaded=true;
+ box.innerHTML='<p style="font-size:14px;color:var(--sub)">日程を読み込んでいます…</p>';
+ try{
+  const r=await fetch(GAS_URL+"?action=slots");const j=await r.json();
+  if(!j.slots||!j.slots.length){box.innerHTML='<p style="font-size:14px">現在、お選びいただける日程がありません。<br>お手数ですが、「その他」の欄などにご希望をご記入いただくか、担当よりのご連絡をお待ちください。</p>';return;}
+  const days={};j.slots.forEach(s=>{(days[s.date]=days[s.date]||{label:s.dateLabel,items:[]}).items.push(s);});
+  let h='';Object.keys(days).forEach(d=>{
+   h+='<div style="font-size:14px;font-weight:700;margin:14px 0 8px">'+esc(days[d].label)+'</div><div class="opts">';
+   days[d].items.forEach(s=>{h+='<div class="o" data-slot="'+esc(s.id)+'" data-l="'+esc(s.dateLabel+s.time)+'" role="radio" aria-checked="false" tabindex="0"><div class="dot"></div><span class="t">'+esc(s.time)+'</span></div>';});
+   h+='</div>';
+  });
+  box.innerHTML=h;
+  box.querySelectorAll(".o[data-slot]").forEach(el=>{
+   const pick=()=>{picked=el.dataset.slot;pickedLabel=el.dataset.l;box.querySelectorAll(".o[data-slot]").forEach(x=>{const on=x===el;x.classList.toggle("sel",on);x.setAttribute("aria-checked",on);});$("meetBox").classList.remove("bad");};
+   el.addEventListener("click",pick);el.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();pick();}});
+  });
+ }catch(e){box.innerHTML='<p style="font-size:14px">日程を読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてください。</p>';}
+}
+build();
+$("submit").addEventListener("click",submit);
+</script>
+</body>
+</html>
