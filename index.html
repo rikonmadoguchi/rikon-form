@@ -201,6 +201,26 @@ textarea:focus{border-color:var(--teal)}
 }
 .done-card b{color:var(--teal)}
 
+/* ---------- 完了画面のロゴ ---------- */
+.done-logo{display:block;width:96px;height:96px;object-fit:contain;margin:0 auto 8px;animation:puffIn 1s .05s cubic-bezier(.22,.8,.3,1) both}
+.done-brand{font-size:20px;font-weight:700;letter-spacing:.14em;margin-bottom:26px;animation:puffIn 1s .2s cubic-bezier(.22,.8,.3,1) both}
+#screen-done .done-icon{width:64px;height:64px;margin-bottom:22px;animation:puffIn 1s .35s cubic-bezier(.22,.8,.3,1) both}
+#screen-done .done-icon svg{width:32px;height:32px}
+#screen-done h2{animation:puffIn 1s .5s cubic-bezier(.22,.8,.3,1) both}
+#screen-done p{animation:puffIn 1s .65s cubic-bezier(.22,.8,.3,1) both}
+.done-tag{margin-top:30px;font-size:13px;color:var(--teal);letter-spacing:.08em;animation:puffIn 1s .85s cubic-bezier(.22,.8,.3,1) both}
+/* ---------- 送信中の表示 ---------- */
+#sending{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(251,248,243,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:30px;text-align:center}
+#sending.on{display:flex;animation:fadeUp .4s ease both}
+#sending .box{max-width:340px}
+#sending .spin{width:54px;height:54px;margin:0 auto 24px;border-radius:50%;border:5px solid #EAE4D9;border-top-color:var(--teal);animation:spin 1s linear infinite}
+#sending h3{font-size:19px;font-weight:700;margin-bottom:12px}
+#sending p{font-size:14px;line-height:1.95;color:var(--ink)}
+#sending .warn{margin-top:14px;font-size:13px;color:#C0392B;font-weight:500}
+#sending .late{margin-top:12px;font-size:13px;color:var(--muted);opacity:0;transition:opacity .6s ease}
+#sending .late.show{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* ---------- 読み込み失敗 ---------- */
 #fallback{display:none;text-align:center;padding:80px 28px}
 #fallback p{color:var(--muted);margin-bottom:18px}
@@ -278,15 +298,25 @@ textarea:focus{border-color:var(--teal)}
   </section>
   <!-- 完了画面 -->
   <section class="screen" id="screen-done">
+    <img class="done-logo" src="logo.png" alt="りこんの窓口" onerror="this.style.display='none'">
+    <div class="done-brand">りこんの窓口</div>
     <div class="done-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
     </div>
     <h2>ご回答ありがとうございました</h2>
     <p>内容を確認の上、<br>あなたに合った情報を<br>改めてご連絡いたします。</p>
-    <div class="done-card">
-      最後に、このアカウントに<br><b>「回答しました」</b>と<br>一言メッセージを送ってください。
-    </div>
+    <div class="done-tag">あなたの未来に、より良い選択を。</div>
   </section>
+
+  <div id="sending" role="alert" aria-live="assertive">
+    <div class="box">
+      <div class="spin"></div>
+      <h3>送信しています</h3>
+      <p>回答の送信には、<br>10〜30秒ほどかかります。</p>
+      <p class="warn">画面を閉じたり、再読み込みしたり、<br>戻るボタンを押したりせず、<br>このままお待ちください。</p>
+      <p class="late" id="sending-late">もうしばらくお待ちください…</p>
+    </div>
+  </div>
 
   <div id="fallback">
     <p>読み込めませんでした。<br>通信環境をご確認のうえ、再読み込みをお試しください。</p>
@@ -568,6 +598,20 @@ function buildAnswers(){
   return out;
 }
 
+let sendingTimer = null;
+function beforeUnloadGuard(e){ e.preventDefault(); e.returnValue = ""; }
+function setSending(on){
+  clearTimeout(sendingTimer);
+  $("sending").classList.toggle("on", on);
+  $("sending-late").classList.remove("show");
+  if (on){
+    sendingTimer = setTimeout(() => $("sending-late").classList.add("show"), 10000);
+    window.addEventListener("beforeunload", beforeUnloadGuard);
+  } else {
+    window.removeEventListener("beforeunload", beforeUnloadGuard);
+  }
+}
+
 async function submit(){
   state.busy = true;
   clearTimeout(advanceTimer);
@@ -580,6 +624,7 @@ async function submit(){
   btn.textContent = "送信中…";
   $("gate-finish").textContent = "送信しています…";
   $("gate-err").textContent = "";
+  setSending(true);
   try {
     await fetch(GAS_URL, {
       method: "POST",
@@ -587,9 +632,11 @@ async function submit(){
       headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ userId: userId, answers: buildAnswers() })
     });
+    setSending(false);
     showScreen("screen-done");
   } catch (err){
     console.error("送信エラー:", err);
+    setSending(false);
     const msg = "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";
     $("err").textContent = msg;
     $("gate-err").textContent = msg;
