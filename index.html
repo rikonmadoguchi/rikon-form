@@ -221,6 +221,14 @@ textarea:focus{border-color:var(--teal)}
 #sending .late{margin-top:12px;font-size:13px;color:var(--muted);opacity:0;transition:opacity .6s ease}
 #sending .late.show{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- 送信前の確認 ---------- */
+#confirm{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(31,42,60,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#confirm.on{display:flex;animation:fadeUp .3s ease both}
+#confirm .card{width:100%;max-width:340px;background:#fff;border-radius:24px;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 50px rgba(31,42,60,.25);position:relative;overflow:hidden}
+#confirm .card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--grad)}
+#confirm h3{font-size:18px;font-weight:700;line-height:1.7;margin-bottom:12px}
+#confirm p{font-size:14px;line-height:1.95;color:var(--ink);margin-bottom:6px}
+#confirm .row{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 /* ---------- 読み込み失敗 ---------- */
 #fallback{display:none;text-align:center;padding:80px 28px}
 #fallback p{color:var(--muted);margin-bottom:18px}
@@ -285,7 +293,7 @@ textarea:focus{border-color:var(--teal)}
       <div class="gate-text">
         <p>必須の質問は、ここまでです。<br>これから先は、任意の質問です。</p>
         <p>詳しくお書きいただくほど、<br>あなたに合った整理や選択肢を、<br>お届けしやすくなります。</p>
-        <p>答えたくない質問は、<br>そのまま進んでいただけます。</p>
+        <p>答えたくない質問は、そのまま進めます。<br>どんな質問があるか、最後まで見てから、<br>戻ってお答えいただくこともできます。</p>
       </div>
       <p class="gate-sub">どの質問でも、「ここまでの回答で送信する」で、<br>終えることができます。</p>
       <div class="gate-btns">
@@ -307,6 +315,18 @@ textarea:focus{border-color:var(--teal)}
     <p>内容を確認の上、<br>あなたに合った情報を<br>改めてご連絡いたします。</p>
     <div class="done-tag">あなたの未来に、より良い選択を。</div>
   </section>
+
+  <div id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="card">
+      <h3 id="confirm-title">この内容で、送信してもよろしいですか？</h3>
+      <p>見直したいときは、「戻る」で、<br>前の質問に戻れます。</p>
+      <p>ご準備が整いましたら、<br>「送信する」を押してください。</p>
+      <div class="row">
+        <button class="btn-main" id="confirm-ok" type="button">送信する</button>
+        <button class="btn-ghost" id="confirm-back" type="button">戻る</button>
+      </div>
+    </div>
+  </div>
 
   <div id="sending" role="alert" aria-live="assertive">
     <div class="box">
@@ -510,7 +530,7 @@ function go(delta){
     // 任意の質問を、答えずに「次へ／スキップ」で進めた場合は、スキップとして記録する
     if (!q.required && !hasAnswer(q)) state.skipped[q.id] = true;
     else delete state.skipped[q.id];
-    if (state.idx === QUESTIONS.length - 1){ submit(); return; }
+    if (state.idx === QUESTIONS.length - 1){ askSend(false); return; }
     if (state.idx === GATE_AFTER){ showGate(); return; }
     state.idx++;
     renderQuestion("next");
@@ -526,7 +546,7 @@ const GATE_STEPS = [
   { title:true, text:"ここからは、お答えいただける\n範囲で大丈夫です", hold:2300 },
   { text:"必須の質問は、ここまでです。\nこれから先は、任意の質問です。", hold:2700 },
   { text:"詳しくお書きいただくほど、\nあなたに合った整理や選択肢を、\nお届けしやすくなります。", hold:3300 },
-  { text:"答えたくない質問は、\nそのまま進んでいただけます。", hold:2700 }
+  { text:"答えたくない質問は、そのまま進めます。\nどんな質問があるか、最後まで見てから、\n戻ってお答えいただくこともできます。", hold:3600 }
 ];
 let gateTimers = [];
 let gateMode = "idle";
@@ -598,6 +618,14 @@ function buildAnswers(){
   return out;
 }
 
+function askSend(partial){
+  if (state.busy) return;
+  $("confirm-title").textContent = partial ? "ここまでのご回答で、送信してもよろしいですか？" : "この内容で、送信してもよろしいですか？";
+  $("confirm").classList.add("on");
+  $("confirm-ok").focus();
+}
+function closeConfirm(){ $("confirm").classList.remove("on"); }
+
 let sendingTimer = null;
 function beforeUnloadGuard(e){ e.preventDefault(); e.returnValue = ""; }
 function setSending(on){
@@ -657,7 +685,10 @@ try {
   });
   $("next-btn").addEventListener("click", () => go(1));
   $("back-btn").addEventListener("click", () => go(-1));
-  $("finish-btn").addEventListener("click", () => { if (!state.busy) submit(); });
+  $("finish-btn").addEventListener("click", () => askSend(true));
+  $("confirm-ok").addEventListener("click", () => { closeConfirm(); if (!state.busy) submit(); });
+  $("confirm-back").addEventListener("click", closeConfirm);
+  $("confirm").addEventListener("click", e => { if (e.target === $("confirm")) closeConfirm(); });
   $("gate-go").addEventListener("click", () => {
     if (state.busy) return;
     gateClear(); gateMode = "idle";
@@ -665,7 +696,7 @@ try {
     showScreen("screen-q");
     renderQuestion("next");
   });
-  $("gate-finish").addEventListener("click", () => { if (!state.busy) submit(); });
+  $("gate-finish").addEventListener("click", () => askSend(true));
   $("gate-seq").addEventListener("click", showGateFinal);
   $("gate-back").addEventListener("click", () => {
     if (state.busy) return;
