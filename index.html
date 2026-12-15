@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="robots" content="noindex">
-<title>りこんの窓口診断</title>
+<title>りこんの窓口｜ご相談フォーム</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -144,8 +144,46 @@ textarea:focus{border-color:var(--teal)}
 }
 .bar-row{display:flex;gap:10px}
 .bar-row .btn-main{flex:1}
+.btn-finish{display:none;width:100%;margin-top:10px;border:none;background:none;cursor:pointer;
+  font-family:inherit;font-size:14px;font-weight:500;color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding:10px 8px}
+.btn-finish:disabled{opacity:.5}
+.q-badge{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;letter-spacing:.06em;border-radius:6px;padding:1px 8px;vertical-align:middle}
+.q-badge.req{background:var(--ink);color:#fff}
+.q-badge.opt{background:#ECE6DA;color:#5B6676}
 .bar-note{margin-top:10px;text-align:center;font-size:11px;color:#9CA3AF}
 
+/* ---------- 「ここから先は任意」画面 ---------- */
+#screen-gate{justify-content:center;align-items:center;text-align:center;padding:40px 26px}
+.gate-orb{position:relative;width:96px;height:96px;margin:0 auto 30px;animation:puffIn 1.1s cubic-bezier(.22,.8,.3,1) both}
+.gate-orb::before,.gate-orb::after{content:"";position:absolute;inset:-16px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,61,.34),rgba(47,122,146,.16) 58%,transparent 72%);
+  animation:breathe 4.2s ease-in-out infinite}
+.gate-orb::after{inset:-34px;opacity:.55;animation-delay:1.4s}
+.gate-orb .core{position:absolute;inset:0;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 34px rgba(47,122,146,.3)}
+.gate-orb svg{width:40px;height:40px;animation:twinkle 3.6s ease-in-out infinite}
+#screen-gate h2{font-size:21px;font-weight:700;line-height:1.7;margin-bottom:16px;animation:puffIn 1.1s .1s cubic-bezier(.22,.8,.3,1) both}
+#screen-gate .gate-text{font-size:14.5px;color:var(--ink);line-height:2;animation:puffIn 1.1s .35s cubic-bezier(.22,.8,.3,1) both}
+#screen-gate .gate-text p{margin-bottom:10px}
+#screen-gate .gate-sub{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.9;animation:puffIn 1.1s .6s cubic-bezier(.22,.8,.3,1) both}
+#screen-gate .gate-btns{width:100%;max-width:340px;margin-top:30px;animation:puffIn 1.1s .85s cubic-bezier(.22,.8,.3,1) both}
+.gate-link{display:block;width:100%;margin-top:6px;border:none;background:none;cursor:pointer;font-family:inherit;
+  font-size:14px;font-weight:500;color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding:12px 8px}
+.gate-back{display:inline-block;margin-top:2px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:13px;color:var(--muted);padding:8px}
+.gate-link:disabled,.gate-back:disabled{opacity:.5}
+#gate-err{min-height:20px;margin-top:8px;font-size:13px;color:#C0392B}
+#screen-gate .gate-seq{width:100%;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.seq-text{font-size:16.5px;line-height:2.2;color:var(--ink);opacity:0;filter:blur(10px);transform:translateY(14px) scale(.96);
+  transition:opacity 1.1s ease,filter 1.1s ease,transform 1.1s cubic-bezier(.22,.8,.3,1)}
+.seq-text.title{font-size:21px;font-weight:700;line-height:1.8}
+.seq-text.in{opacity:1;filter:blur(0);transform:none}
+.seq-text.out{opacity:0;filter:blur(8px);transform:translateY(-10px) scale(1.02);transition-duration:.8s}
+.gate-tap{position:absolute;bottom:-34px;left:0;right:0;font-size:11.5px;color:#9CA3AF;opacity:0;transition:opacity 1s ease}
+.gate-tap.show{opacity:1}
+#screen-gate .gate-final{display:none;width:100%;flex-direction:column;align-items:center}
+@keyframes puffIn{from{opacity:0;transform:translateY(16px) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes breathe{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.12);opacity:1}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
 /* ---------- 完了画面 ---------- */
 #screen-done{justify-content:center;align-items:center;text-align:center;padding:40px 28px;animation:fadeUp .6s ease both}
 .done-icon{
@@ -210,10 +248,34 @@ textarea:focus{border-color:var(--teal)}
         <button class="btn-ghost" id="back-btn" type="button">戻る</button>
         <button class="btn-main" id="next-btn" type="button">次へ</button>
       </div>
+      <button class="btn-finish" id="finish-btn" type="button">ここまでの回答で送信する</button>
       <p class="bar-note">ブラウザの戻るボタンは使わず、画面下の「戻る」をご利用ください</p>
     </div>
   </section>
 
+  <!-- 「ここから先は任意」画面 -->
+  <section class="screen" id="screen-gate">
+    <div class="gate-orb"><div class="core"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5c.5 4.6 2.6 7.2 7.2 7.7-4.6.5-6.7 3.1-7.2 7.8-.5-4.7-2.6-7.3-7.2-7.8 4.6-.5 6.7-3.1 7.2-7.7z"/><path opacity=".8" d="M19 15.5c.2 1.9 1 3 2.9 3.2-1.9.2-2.7 1.3-2.9 3.2-.2-1.9-1-3-2.9-3.2 1.9-.2 2.7-1.3 2.9-3.2z"/></svg></div></div>
+    <div class="gate-seq" id="gate-seq">
+      <div class="seq-text" id="gate-seq-text"></div>
+      <p class="gate-tap" id="gate-tap">画面をタップすると、すぐに全体が表示されます</p>
+    </div>
+    <div class="gate-final" id="gate-final">
+      <h2>ここからは、お答えいただける<br>範囲で大丈夫です</h2>
+      <div class="gate-text">
+        <p>必須の質問は、ここまでです。<br>これから先は、任意の質問です。</p>
+        <p>詳しくお書きいただくほど、<br>あなたに合った整理や選択肢を、<br>お届けしやすくなります。</p>
+        <p>答えたくない質問は、<br>そのまま進んでいただけます。</p>
+      </div>
+      <p class="gate-sub">どの質問でも、「ここまでの回答で送信する」で、<br>終えることができます。</p>
+      <div class="gate-btns">
+        <button class="btn-main" id="gate-go" type="button">続けて答える</button>
+        <button class="gate-link" id="gate-finish" type="button">ここまでの回答で送信する</button>
+        <p id="gate-err"></p>
+        <button class="gate-back" id="gate-back" type="button">← 前の質問に戻る</button>
+      </div>
+    </div>
+  </section>
   <!-- 完了画面 -->
   <section class="screen" id="screen-done">
     <div class="done-icon">
@@ -222,7 +284,7 @@ textarea:focus{border-color:var(--teal)}
     <h2>ご回答ありがとうございました</h2>
     <p>内容を確認の上、<br>あなたに合った情報を<br>改めてご連絡いたします。</p>
     <div class="done-card">
-      公式LINEのトークに戻って、<br><b>届いているメッセージ</b>を<br>ご確認ください。
+      最後に、このアカウントに<br><b>「回答しました」</b>と<br>一言メッセージを送ってください。
     </div>
   </section>
 
@@ -240,23 +302,27 @@ const CONCERNS = ["夫婦関係","子ども","お金","住まい","仕事・働�
 
 const QUESTIONS = [
   { id:"q0", type:"radio", required:true, label:"このフォームは誰が入力していますか？", options:SELF_Q },
-  { id:"q1", type:"radio", required:true, label:"今のお気持ちに一番近いものを教えてください", options:["なんとなくモヤモヤしている","誰かに話を聞いてほしい","何から始めたらいいか分からない","情報を集めたい","今すぐ解決したいことがある","その他"] },
-  { id:"q2", type:"radio", required:true, label:"今の状況に一番近いものを教えてください", options:["パートナーと一緒に暮らしている","最近すれ違いが増えた","ケンカが増えている","別居している","離婚について話し合っている","調停・裁判が進んでいる","離婚後の生活について悩んでいる","その他"] },
   { id:"q3", type:"checkbox", required:true, label:"今、気になっていることを教えてください", options:CONCERNS },
-  { id:"q5", type:"radio", required:true, label:"今のお気持ちに一番近いものを教えてください", options:["このままで良いのか迷っている","関係を改善したい","一度距離を置きたい","離婚も選択肢として考えている","離婚することを決めている","まだ自分でも分からない","その他"] },
-  { id:"q7", type:"radio", required:true, label:"一番下のお子さまについて教えてください", options:["子どもはいない","妊娠中","0〜2歳","未就学児","小学生","中学生","高校生以上","その他"] },
-  { id:"q8", type:"radio", required:true, label:"今、相談できる方はいますか？", options:["家族","友人","職場","専門家","誰にも相談できていない","その他"] },
-  { id:"q9", type:"checkbox", required:true, label:"これまで専門家へ相談したことはありますか？", options:["相談したことはない","弁護士","行政・自治体","カウンセラー","ファイナンシャルプランナー","民間相談窓口","その他"] },
-  { id:"q10", type:"checkbox", required:true, label:"今後実現したいことがあれば教えてください", options:["気持ちを整理したい","関係を改善したい","安心して生活したい","子どもを守りたい","お金の不安を減らしたい","新しい人生をスタートしたい","その他"] },
+  { id:"q1", type:"radio", required:false, label:"今のお気持ちに一番近いものを教えてください", options:["なんとなくモヤモヤしている","誰かに話を聞いてほしい","何から始めたらいいか分からない","情報を集めたい","今すぐ解決したいことがある","その他"] },
+  { id:"q2", type:"radio", required:false, label:"今の状況に一番近いものを教えてください", options:["パートナーと一緒に暮らしている","最近すれ違いが増えた","ケンカが増えている","別居している","離婚について話し合っている","調停・裁判が進んでいる","離婚後の生活について悩んでいる","その他"] },
+  { id:"q4", type:"radio", required:false, label:"その中でも、一番相談したいことを教えてください", options:CONCERNS },
+  { id:"q5", type:"radio", required:false, label:"今のお気持ちに一番近いものを教えてください", options:["このままで良いのか迷っている","関係を改善したい","一度距離を置きたい","離婚も選択肢として考えている","離婚することを決めている","まだ自分でも分からない","その他"] },
+  { id:"q6", type:"radio", required:false, label:"ライフナビゲーター(総合相談員)とのオンライン面談についてのご希望", options:["可能な限り急ぎでまず連絡を取りたい","近日中に、解決を目指せるプロと話したい","近日中に、何から始めるべきか相談したい","まずは話をゆっくり聞いて欲しい","今は必要ない"] },
+  { id:"q7", type:"radio", required:false, label:"お子さまについて教えてください", options:["子どもはいない","妊娠中","0〜2歳","未就学児","小学生","中学生","高校生以上","その他"] },
+  { id:"q8", type:"radio", required:false, label:"今、相談できる方はいますか？", options:["家族","友人","職場","専門家","誰にも相談できていない","その他"] },
+  { id:"q9", type:"checkbox", required:false, label:"これまで専門家へ相談したことはありますか？", options:["相談したことはない","弁護士","行政・自治体","カウンセラー","ファイナンシャルプランナー","民間相談窓口","その他"] },
+  { id:"q10", type:"radio", required:false, label:"今後、一番実現したいことを教えてください", options:["気持ちを整理したい","関係を改善したい","安心して生活したい","子どもを守りたい","お金の不安を減らしたい","新しい人生をスタートしたい","その他"] },
   { id:"q11", type:"text", required:false, label:"今の状況やお気持ちで、伝えておきたいことがあればご自由にご記入ください" },
-  { id:"q12", type:"radio", required:true, label:"りこんの窓口をどこでお知りになりましたか？", options:["Instagram","X（旧Twitter）","Threads（スレッズ）","検索エンジン（Google・Yahoo!など）","ホームページ","メディア・記事・特集","知人","その他"] }
+  { id:"q12", type:"radio", required:false, label:"りこんの窓口をどこでお知りになりましたか？", options:["Instagram","X（旧Twitter）","Threads（スレッズ）","検索エンジン（Google・Yahoo!など）","ホームページ","メディア・記事・特集","知人","その他"] }
 ];
 
+const GATE_AFTER = 1; // この番号の質問（0始まり）に答えたあと、「ここから先は任意」画面を出す
 const OTHER = "その他";
 const params = new URLSearchParams(window.location.search);
 const userId = params.get("uid") || "anonymous";
 
-const state = { idx:0, sel:{}, other:{}, busy:false };
+const SKIP = "スキップ";
+const state = { idx:0, sel:{}, other:{}, skipped:{}, busy:false };
 let advanceTimer = null;
 
 const $ = (id) => document.getElementById(id);
@@ -279,14 +345,21 @@ function refreshOptions(){
   });
 }
 
+function updateNextLabel(){
+  const q = QUESTIONS[state.idx];
+  const last = state.idx === QUESTIONS.length - 1;
+  $("next-btn").textContent = last ? "送信する" : (!q.required && !hasAnswer(q) ? "スキップ" : "次へ");
+}
+
 function renderQuestion(dir){
   const q = QUESTIONS[state.idx];
   const total = QUESTIONS.length;
   $("q-count").innerHTML = "<b>" + (state.idx + 1) + "</b> / " + total;
   $("progress-bar").style.width = ((state.idx + 1) / total * 100) + "%";
   $("err").textContent = "";
-  $("next-btn").textContent = state.idx === total - 1 ? "送信する" : "次へ";
   $("next-btn").disabled = false;
+  $("finish-btn").disabled = false;
+  $("finish-btn").style.display = (state.idx >= 2 && state.idx < total - 1) ? "block" : "none";
 
   const wrap = document.createElement("div");
   wrap.className = "q-wrap " + (dir === "back" ? "from-left" : "from-right");
@@ -299,20 +372,25 @@ function renderQuestion(dir){
   const title = document.createElement("h2");
   title.className = "q-title";
   title.textContent = q.label;
+  const badge = document.createElement("span");
+  badge.className = "q-badge " + (q.required ? "req" : "opt");
+  badge.textContent = q.required ? "必須" : "任意";
+  title.appendChild(badge);
   wrap.appendChild(title);
 
   const hint = document.createElement("p");
   hint.className = "q-hint";
-  hint.textContent = q.type === "checkbox" ? "当てはまるものをすべて選べます" :
-                     q.type === "text" ? "任意です。書きたいことだけで大丈夫です" :
-                     "ひとつ選んでください";
+  const base = q.type === "checkbox" ? "当てはまるものをすべて選べます" :
+               q.type === "text" ? "書きたいことだけで大丈夫です" :
+               "ひとつ選んでください";
+  hint.textContent = q.required ? base : base + "。答えたくない場合は、そのまま進めます";
   wrap.appendChild(hint);
 
   if (q.type === "text"){
     const ta = document.createElement("textarea");
     ta.placeholder = "自由にご記入ください";
     ta.value = state.sel[q.id] || "";
-    ta.addEventListener("input", () => { state.sel[q.id] = ta.value; });
+    ta.addEventListener("input", () => { state.sel[q.id] = ta.value; updateNextLabel(); });
     wrap.appendChild(ta);
   } else {
     const list = document.createElement("div");
@@ -341,6 +419,7 @@ function renderQuestion(dir){
         input.addEventListener("input", () => {
           state.other[q.id] = input.value;
           if (!isSelected(q, OTHER)) choose(q, OTHER, true);
+          updateNextLabel();
         });
         row.appendChild(input);
       } else {
@@ -360,6 +439,7 @@ function renderQuestion(dir){
   area.innerHTML = "";
   area.appendChild(wrap);
   refreshOptions();
+  updateNextLabel();
   window.scrollTo(0,0);
 }
 
@@ -376,9 +456,9 @@ function choose(q, opt, fromInput){
     state.sel[q.id] = opt;
   }
   refreshOptions();
+  updateNextLabel();
 
-  // 1つ選ぶ質問は、選ぶと少し間をおいて次へ進む（「その他」と最後の質問は除く）
-  // 自動で次へは進まない（「次へ」ボタンで進む）
+  // 押し間違いを防ぐため、選んだだけでは次へ進みません（「次へ」を押してから進みます）
 }
 
 function hasAnswer(q){
@@ -397,7 +477,11 @@ function go(delta){
       $("err").textContent = "回答を選んでください";
       return;
     }
+    // 任意の質問を、答えずに「次へ／スキップ」で進めた場合は、スキップとして記録する
+    if (!q.required && !hasAnswer(q)) state.skipped[q.id] = true;
+    else delete state.skipped[q.id];
     if (state.idx === QUESTIONS.length - 1){ submit(); return; }
+    if (state.idx === GATE_AFTER){ showGate(); return; }
     state.idx++;
     renderQuestion("next");
   } else {
@@ -405,6 +489,59 @@ function go(delta){
     state.idx--;
     renderQuestion("back");
   }
+}
+
+// ---------- 「ここから先は任意」画面：文章を少しずつ、ふわっと見せます ----------
+const GATE_STEPS = [
+  { title:true, text:"ここからは、お答えいただける\n範囲で大丈夫です", hold:2300 },
+  { text:"必須の質問は、ここまでです。\nこれから先は、任意の質問です。", hold:2700 },
+  { text:"詳しくお書きいただくほど、\nあなたに合った整理や選択肢を、\nお届けしやすくなります。", hold:3300 },
+  { text:"答えたくない質問は、\nそのまま進んでいただけます。", hold:2700 }
+];
+let gateTimers = [];
+let gateMode = "idle";
+
+function gateLater(fn, ms){ gateTimers.push(setTimeout(fn, ms)); }
+function gateClear(){ gateTimers.forEach(clearTimeout); gateTimers = []; }
+
+function showGateFinal(){
+  if (gateMode === "final") return;
+  gateMode = "final";
+  gateClear();
+  $("gate-seq").style.display = "none";
+  $("gate-final").style.display = "flex";
+}
+
+function showGate(){
+  gateClear();
+  showScreen("screen-gate");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce){ gateMode = "idle"; showGateFinal(); return; }
+  gateMode = "seq";
+  $("gate-final").style.display = "none";
+  $("gate-seq").style.display = "flex";
+  $("gate-tap").classList.remove("show");
+  const el = $("gate-seq-text");
+  el.className = "seq-text";
+  el.textContent = "";
+  gateLater(() => $("gate-tap").classList.add("show"), 1800);
+  let n = 0;
+  const step = () => {
+    if (gateMode !== "seq") return;
+    if (n >= GATE_STEPS.length){ showGateFinal(); return; }
+    const st = GATE_STEPS[n++];
+    el.className = "seq-text" + (st.title ? " title" : "");
+    el.textContent = st.text;
+    el.style.whiteSpace = "pre-line";
+    void el.offsetWidth;
+    el.classList.add("in");
+    gateLater(() => {
+      el.classList.remove("in");
+      el.classList.add("out");
+      gateLater(step, 700);
+    }, st.hold);
+  };
+  gateLater(step, 500);
 }
 
 function withOther(q, v){
@@ -419,12 +556,13 @@ function buildAnswers(){
   const out = {};
   QUESTIONS.forEach(q => {
     const v = state.sel[q.id];
+    const skipped = !!state.skipped[q.id] && !hasAnswer(q);
     if (q.type === "checkbox"){
-      out[q.id] = (Array.isArray(v) ? v : []).map(x => withOther(q, x));
+      out[q.id] = skipped ? [SKIP] : (Array.isArray(v) ? v : []).map(x => withOther(q, x));
     } else if (q.type === "text"){
-      out[q.id] = v || "";
+      out[q.id] = skipped ? SKIP : (v || "");
     } else {
-      out[q.id] = v ? withOther(q, v) : "";
+      out[q.id] = skipped ? SKIP : (v ? withOther(q, v) : "");
     }
   });
   return out;
@@ -432,9 +570,16 @@ function buildAnswers(){
 
 async function submit(){
   state.busy = true;
+  clearTimeout(advanceTimer);
   const btn = $("next-btn");
+  const fin = $("finish-btn");
+  const gateBtns = ["gate-go","gate-finish","gate-back"].map($);
   btn.disabled = true;
+  fin.disabled = true;
+  gateBtns.forEach(b => b.disabled = true);
   btn.textContent = "送信中…";
+  $("gate-finish").textContent = "送信しています…";
+  $("gate-err").textContent = "";
   try {
     await fetch(GAS_URL, {
       method: "POST",
@@ -445,9 +590,14 @@ async function submit(){
     showScreen("screen-done");
   } catch (err){
     console.error("送信エラー:", err);
-    $("err").textContent = "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";
+    const msg = "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";
+    $("err").textContent = msg;
+    $("gate-err").textContent = msg;
     btn.disabled = false;
-    btn.textContent = "送信する";
+    fin.disabled = false;
+    gateBtns.forEach(b => b.disabled = false);
+    $("gate-finish").textContent = "ここまでの回答で送信する";
+    updateNextLabel();
   }
   state.busy = false;
 }
@@ -460,6 +610,23 @@ try {
   });
   $("next-btn").addEventListener("click", () => go(1));
   $("back-btn").addEventListener("click", () => go(-1));
+  $("finish-btn").addEventListener("click", () => { if (!state.busy) submit(); });
+  $("gate-go").addEventListener("click", () => {
+    if (state.busy) return;
+    gateClear(); gateMode = "idle";
+    state.idx = GATE_AFTER + 1;
+    showScreen("screen-q");
+    renderQuestion("next");
+  });
+  $("gate-finish").addEventListener("click", () => { if (!state.busy) submit(); });
+  $("gate-seq").addEventListener("click", showGateFinal);
+  $("gate-back").addEventListener("click", () => {
+    if (state.busy) return;
+    gateClear(); gateMode = "idle";
+    state.idx = GATE_AFTER;
+    showScreen("screen-q");
+    renderQuestion("back");
+  });
 } catch (err){
   document.querySelectorAll(".screen").forEach(s => s.style.display = "none");
   $("fallback").style.display = "block";
