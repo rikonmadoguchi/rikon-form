@@ -176,6 +176,7 @@ textarea:focus{border-color:var(--teal)}
 .seq-text{font-size:16.5px;line-height:2.2;color:var(--ink);opacity:0;filter:blur(10px);transform:translateY(14px) scale(.96);
   transition:opacity 1.1s ease,filter 1.1s ease,transform 1.1s cubic-bezier(.22,.8,.3,1)}
 .seq-text.title{font-size:21px;font-weight:700;line-height:1.8}
+.seq-text.soft{font-size:18px;font-weight:500;line-height:2.1}
 .seq-text.in{opacity:1;filter:blur(0);transform:none}
 .seq-text.out{opacity:0;filter:blur(8px);transform:translateY(-10px) scale(1.02);transition-duration:.8s}
 .gate-tap{position:absolute;bottom:-34px;left:0;right:0;font-size:11.5px;color:#9CA3AF;opacity:0;transition:opacity 1s ease}
@@ -543,6 +544,8 @@ function go(delta){
 
 // ---------- 「ここから先は任意」画面：文章を少しずつ、ふわっと見せます ----------
 const GATE_STEPS = [
+  { text:"まずは、ここまで\nお答えくださって、\nありがとうございます。", hold:2700, soft:true },
+  { text:"ご自身の状況と向き合い、\n言葉にしてくださったこと。\nそのお気持ちを、大切に受け止めています。", hold:3600, soft:true },
   { title:true, text:"ここからは、お答えいただける\n範囲で大丈夫です", hold:2300 },
   { text:"必須の質問は、ここまでです。\nこれから先は、任意の質問です。", hold:2700 },
   { text:"詳しくお書きいただくほど、\nあなたに合った整理や選択肢を、\nお届けしやすくなります。", hold:3300 },
@@ -580,7 +583,7 @@ function showGate(){
     if (gateMode !== "seq") return;
     if (n >= GATE_STEPS.length){ showGateFinal(); return; }
     const st = GATE_STEPS[n++];
-    el.className = "seq-text" + (st.title ? " title" : "");
+    el.className = "seq-text" + (st.title ? " title" : "") + (st.soft ? " soft" : "");
     el.textContent = st.text;
     el.style.whiteSpace = "pre-line";
     void el.offsetWidth;
