@@ -69,6 +69,15 @@ input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47
 .done h2{font-size:24px;font-weight:900;margin-bottom:14px}
 .done p{font-size:15px}
 .done .card{margin-top:24px;text-align:left}
+.mailcard{background:#fff;border-radius:22px;padding:26px 22px;margin-top:24px;text-align:left;box-shadow:0 6px 22px rgba(31,42,60,.1);position:relative;overflow:hidden}
+.mailcard::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--grad)}
+.mailcard .mtag{display:inline-block;font-size:13px;font-weight:900;color:#fff;background:var(--grad);border-radius:999px;padding:3px 14px;margin-bottom:10px}
+.mailcard h3{font-size:18px;font-weight:900;line-height:1.5;margin-bottom:10px}
+.mailcard p{font-size:15px;margin-bottom:10px}
+.mailcard .to{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;word-break:break-all;margin:10px 0}
+.mailcard .to b{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.mailcard ol{margin:8px 0 0 20px;font-size:14px}
+.mailcard li{margin-bottom:4px}
 .fallback{display:none}
 @media (min-width:600px){.wrap{padding-top:44px}.hero{padding:40px 36px}h1{font-size:28px}.card{padding:28px 28px}}
 </style>
@@ -102,7 +111,7 @@ input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47
    <div class="sec"><h2>そのほか</h2><div class="card" id="g4"></div></div>
    <div class="sec"><h2>注意事項</h2>
     <div class="card notes"><ul>
-     <li>お申し込み後、後日あらためて、ご登録いただいたメールアドレス宛にオンライン参加URLをお送りいたします。</li>
+     <li>お申し込み後、ご登録いただいたメールアドレス宛に、確認メール（オンライン参加URLを記載）が自動で届きます。届かない場合は、迷惑メールフォルダをご確認のうえ、それでも届かないときは、事務局（<span class="inq"></span>）、またはご紹介者へお問い合わせください。</li>
      <li>日程変更やキャンセルをご希望の場合は、お手数ですが開催日前日までに返信メール、または担当者までご連絡ください。</li>
      <li>説明会の内容は予告なく一部変更となる場合がございます。</li>
      <li>ご入力いただいた個人情報は、説明会の運営、各種ご案内、および「りこんの窓口」認定パートナー制度に関するご連絡のために利用し、法令に基づく場合を除き、ご本人の同意なく第三者へ提供することはありません。</li>
@@ -117,8 +126,17 @@ input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47
  <div class="done" id="done">
   <div class="ck"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2>お申し込みを受け付けました</h2>
-  <p>この度は、お申し込みいただき、<br>誠にありがとうございます。<br><br>オンライン参加URLは、後日あらためて、<br>ご登録いただいたメールアドレス宛にお送りいたします。<br><br>このあとすぐには届きませんので、<br>今しばらくお待ちください。</p>
-  <div class="card notes"><b>日程変更・キャンセルについて</b><br>開催日前日までに、返信メール、または担当者までご連絡ください。</div>
+  <p>この度は、お申し込みいただき、<br>誠にありがとうございます。</p>
+  <div class="mailcard">
+   <span class="mtag">次のステップ</span>
+   <h3>📩 <span style="display:inline-block">確認メールを</span><span style="display:inline-block">お送りしました。</span><br><span style="display:inline-block">必ずメールを</span><span style="display:inline-block">ご確認ください。</span></h3>
+   <p>メールに、<b>オンライン説明会の参加URL（Google Meet）</b>と、開催日時を記載しています。当日は、そのURLからご参加ください。</p>
+   <div class="to"><b>送信先</b><span id="doneMail"></span></div>
+   <div class="to"><b>送信元</b>りこんの窓口 事務局<br>info@hitoandgroup.jp</div>
+   <p style="margin-bottom:4px"><b>メールが見当たらない場合</b></p>
+   <ol><li>迷惑メールフォルダ、プロモーションタブを、ご確認ください。（info@hitoandgroup.jp からのメールが、振り分けられている場合があります）</li><li>それでも届かない場合は、<b><span class="inq"></span></b> 宛に、お名前とお申し込みの日時を添えて、ご連絡ください。</li><li>ご紹介者がいらっしゃる方は、ご紹介者へお問い合わせいただいても構いません。</li></ol>
+  </div>
+  <div class="card notes"><b>日程変更・キャンセルについて</b><br>開催日前日までに、確認メールへの返信、または担当者までご連絡ください。</div>
  </div>
 </div>
 
@@ -129,7 +147,8 @@ input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47
 
 <script>
 // ★ 設定：ここだけ書き換えれば、日程や送信先を変えられます
-const GAS_URL = "https://script.google.com/macros/s/AKfycbwKpAVaiEZoknEuk8hVhHfbuqYkw0gJ3W7TYGxJz6kldMTfBm8ZQFa9NMJ6x9k8zFaE/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwogBmhJyWw8mL8sGxfIoVsGuVFjRNBY53E-VP-S61hFv5w73wddpgHlo_PCPvP3c0Y/exec";
+const INQUIRY_MAIL = "info@hitoandgroup.jp"; // ★ メールが届かない場合の問い合わせ先
 const DATES = ["12/16(水) 13:00〜14:00"];
 
 const OTHER = "その他";
@@ -138,7 +157,7 @@ const GROUPS = {
   {id:"name",label:"お名前",type:"text",req:true,ph:"例）山田 太郎",ac:"name"},
   {id:"company",label:"会社名・屋号",type:"text",req:true,ph:"例）株式会社○○",ac:"organization"},
   {id:"dept",label:"部署・役職",type:"text",req:true,ph:"例）営業部　部長",ac:"organization-title"},
-  {id:"email",label:"メールアドレス",type:"email",req:true,ph:"example@company.jp",ac:"email",note:"オンライン参加URLを、後日あらためてお送りします（お申し込み直後には届きません）。受信できるアドレスをご入力ください。"},
+  {id:"email",label:"メールアドレス",type:"email",req:true,ph:"example@company.jp",ac:"email",note:"お申し込み後、このアドレス宛に、オンライン参加URLを記載した確認メールが届きます。必ず受信できるアドレスをご入力ください。"},
   {id:"tel",label:"電話番号",type:"tel",req:true,ph:"例）03-1234-5678",ac:"tel"}
  ],
  g2:[{id:"date",label:"参加希望日時",type:"radio",req:true,options:DATES}],
@@ -218,15 +237,16 @@ async function submit(){
  const {a,missing}=collect();
  const sm=$("summary");
  if(missing.length){sm.style.display="block";sm.textContent="未入力、または確認が必要な項目があります";missing[0].scrollIntoView({behavior:"smooth",block:"center"});return;}
- sm.style.display="none";busy=true;const b=$("submit");b.disabled=true;b.textContent="送信中...";
+ sm.style.display="none";busy=true;const b=$("submit");b.disabled=true;b.textContent="送信中（10〜30秒ほどかかります）...";
  try{
   await fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({formType:"partner",answers:a})});
-  $("form-area").style.display="none";$("bar").style.display="none";$("done").style.display="block";window.scrollTo(0,0);
+  $("doneMail").textContent=a.email;$("form-area").style.display="none";$("bar").style.display="none";$("done").style.display="block";window.scrollTo(0,0);
  }catch(err){
   sm.style.display="block";sm.textContent="送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";b.disabled=false;b.textContent="申し込む";
  }
  busy=false;
 }
+document.querySelectorAll(".inq").forEach(e=>e.textContent=INQUIRY_MAIL);
 build();
 $("submit").addEventListener("click",submit);
 </script>
