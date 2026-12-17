@@ -349,7 +349,7 @@ textarea:focus{border-color:var(--teal)}
 const GAS_URL = "https://script.google.com/macros/s/AKfycbwKpAVaiEZoknEuk8hVhHfbuqYkw0gJ3W7TYGxJz6kldMTfBm8ZQFa9NMJ6x9k8zFaE/exec";
 
 const SELF_Q = ["本人が入力している","家族・親族が代わりに入力している","友人・知人が代わりに入力している","その他"];
-const CONCERNS = ["夫婦関係","子ども","お金","住まい","仕事・働き方","心やストレス","法律・手続き","親族との関係","家事・育児","DV・モラハラ","将来への不安","その他"];
+const CONCERNS = ["夫婦・パートナー関係（婚約・事実婚を含む）","子ども","お金","住まい","仕事・働き方","心やストレス","法律・手続き","親族との関係","家事・育児","DV・モラハラ","将来への不安","その他"];
 
 const QUESTIONS = [
   { id:"q0", type:"radio", required:true, label:"このフォームは誰が入力していますか？", options:SELF_Q },
@@ -357,7 +357,7 @@ const QUESTIONS = [
   { id:"q1", type:"checkbox", required:false, label:"今のご自身の状態に、近いものを教えてください", options:["なんとなくモヤモヤしている","誰かに話を聞いてほしい","何から始めたらいいか分からない","情報を集めたい","今すぐ解決したいことがある","その他"] },
   { id:"q2", type:"checkbox", required:false, label:"パートナーとの今の関係に、近いものを教えてください", options:["パートナーと一緒に暮らしている","最近すれ違いが増えた","ケンカが増えている","別居している","離婚について話し合っている","調停・裁判が進んでいる","離婚後の生活について悩んでいる","その他"] },
   { id:"q4", type:"checkbox", required:false, label:"気になっていることの中で、特に相談したいことを教えてください", options:CONCERNS },
-  { id:"q5", type:"checkbox", required:false, label:"離婚について、今のお気持ちに近いものを教えてください", options:["このままで良いのか迷っている","関係を改善したい","一度距離を置きたい","離婚も選択肢として考えている","離婚することを決めている","まだ自分でも分からない","その他"] },
+  { id:"q5", type:"checkbox", required:false, label:"離婚（婚約解消を含む）について、今のお気持ちに近いものを教えてください", options:["このままで良いのか迷っている","関係を改善したい","一度距離を置きたい","離婚も選択肢として考えている","離婚することを決めている","まだ自分でも分からない","その他"] },
   { id:"q7", type:"radio", required:false, label:"一番下のお子さま（末子）の年齢を教えてください", options:["子どもはいない","妊娠中","0〜2歳","3〜5歳（未就学児）","小学生","中学生","高校生以上","その他"] },
   { id:"q8", type:"checkbox", required:false, label:"今、身近に相談できる方はいますか？", options:["家族","友人","職場","専門家","誰にも相談できていない","その他"] },
   { id:"q9", type:"checkbox", required:false, label:"これまでに、専門家へ相談したことはありますか？", options:["相談したことはない","弁護士","行政・自治体","カウンセラー","ファイナンシャルプランナー","民間相談窓口","その他"] },
@@ -475,7 +475,14 @@ function renderQuestion(dir){
       } else {
         const t = document.createElement("span");
         t.className = "opt-text";
-        t.textContent = opt;
+        const k = opt.indexOf("（");
+        if (opt.length > 14 && k > 0){            // 長い選択肢は、「（」の前で改行（表示だけ。保存される言葉は変わりません）
+          t.appendChild(document.createTextNode(opt.slice(0, k)));
+          t.appendChild(document.createElement("br"));
+          t.appendChild(document.createTextNode(opt.slice(k)));
+        } else {
+          t.textContent = opt;
+        }
         row.appendChild(t);
       }
 
