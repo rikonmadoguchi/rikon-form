@@ -222,6 +222,29 @@ textarea:focus{border-color:var(--teal)}
 #sending .late{margin-top:12px;font-size:13px;color:var(--muted);opacity:0;transition:opacity .6s ease}
 #sending .late.show{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- 都道府県の地図 ---------- */
+.pref{display:flex;flex-direction:column;gap:14px}
+.pref-map{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:10px 8px 6px;box-shadow:0 2px 8px rgba(31,42,60,.04)}
+.pref-map svg{width:100%;height:auto;display:block;max-height:38vh}
+.pref-map .rg:focus{outline:none}
+.pref-pills{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.pill{padding:8px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;cursor:pointer;color:var(--ink)}
+.pill.on{background:linear-gradient(135deg,#E8A33D,#2F7A92);border-color:transparent;color:#fff;font-weight:700}
+.pref-map .rg{fill:#F1E6D2;stroke:#fff;stroke-width:3;stroke-linejoin:round;cursor:pointer;transition:fill .25s ease}
+.pref-map .rg:active{fill:#EBD3A6}
+.pref-map .rg.on{fill:url(#prefGrad)}
+.pref-map .rg.has{fill:#CFE3E9}
+.pref-map .lb{font-size:12px;font-weight:700;fill:#5B6676;pointer-events:none;text-anchor:middle}
+.pref-map .rg.on + .lb,.pref-map .lb.on{fill:#fff}
+.pref-map .inset{fill:none;stroke:#D8CDB8;stroke-dasharray:3 3;stroke-width:1.2}
+.pref-step{font-size:13.5px;color:#5B6676;text-align:center;line-height:1.8}
+.pref-chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;animation:fadeUp .3s ease both}
+.chip{color:var(--ink);padding:13px 8px;border-radius:16px;background:#fff;border:1.5px solid var(--line);text-align:center;font-size:15px;cursor:pointer;box-shadow:0 2px 8px rgba(31,42,60,.04);transition:border-color .15s ease,background .15s ease}
+.chip:active{transform:scale(.97)}
+.chip.sel{border-color:var(--teal);background:var(--tint);font-weight:700}
+.pref-sel{text-align:center;font-size:15px;font-weight:700;color:var(--teal);min-height:1.5em}
+.pref-abroad{align-self:center;font-size:13.5px;color:#5B6676;background:none;border:1.5px dashed var(--line);border-radius:14px;padding:9px 16px;cursor:pointer}
+.pref-abroad.sel{border-style:solid;border-color:var(--teal);background:var(--tint);color:var(--ink);font-weight:700}
 /* ---------- 送信前の確認 ---------- */
 #confirm{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(31,42,60,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 #confirm.on{display:flex;animation:fadeUp .3s ease both}
@@ -352,6 +375,9 @@ const SELF_Q = ["本人が入力している","家族・親族が代わりに入
 const CONCERNS = ["夫婦・パートナー関係（婚約・事実婚を含む）","子ども","お金","住まい","仕事・働き方","心やストレス","法律・手続き","親族との関係","家事・育児","DV・モラハラ","将来への不安","その他"];
 
 const QUESTIONS = [
+  { id:"q14", type:"radio", required:true, label:"ご相談される方（ご本人）の性別を教えてください", options:["男性","女性","どちらとも言い切れない","回答を希望しない"] },
+  { id:"q15", type:"radio", required:true, label:"ご相談される方（ご本人）の年代を教えてください", options:["20代以下","30代","40代","50代以上","回答を希望しない"] },
+  { id:"q13", type:"pref", required:true, label:"ご相談される方（ご本人）のお住まいの都道府県を教えてください" },
   { id:"q0", type:"radio", required:true, label:"このフォームは誰が入力していますか？", options:SELF_Q },
   { id:"q3", type:"checkbox", required:true, label:"今、気になっていることを教えてください", options:CONCERNS },
   { id:"q1", type:"checkbox", required:false, label:"今のご自身の状態に、近いものを教えてください", options:["なんとなくモヤモヤしている","誰かに話を聞いてほしい","何から始めたらいいか分からない","情報を集めたい","今すぐ解決したいことがある","その他"] },
@@ -366,7 +392,7 @@ const QUESTIONS = [
   { id:"q12", type:"checkbox", required:false, label:"りこんの窓口を、どこでお知りになりましたか？", options:["Instagram","X（旧Twitter）","Threads（スレッズ）","検索エンジン（Google・Yahoo!など）","ホームページ","メディア・記事・特集","知人","その他"] }
 ];
 
-const GATE_AFTER = 1; // この番号の質問（0始まり）に答えたあと、「ここから先は任意」画面を出す
+const GATE_AFTER = 4; // この番号の質問（0始まり）に答えたあと、「ここから先は任意」画面を出す
 const OTHER = "その他";
 const params = new URLSearchParams(window.location.search);
 const userId = params.get("uid") || "anonymous";
@@ -409,7 +435,7 @@ function renderQuestion(dir){
   $("err").textContent = "";
   $("next-btn").disabled = false;
   $("finish-btn").disabled = false;
-  $("finish-btn").style.display = (state.idx >= 2 && state.idx < total - 1) ? "block" : "none";
+  $("finish-btn").style.display = (state.idx > GATE_AFTER && state.idx < total - 1) ? "block" : "none";
 
   const wrap = document.createElement("div");
   wrap.className = "q-wrap " + (dir === "back" ? "from-left" : "from-right");
@@ -432,11 +458,14 @@ function renderQuestion(dir){
   hint.className = "q-hint";
   const base = q.type === "checkbox" ? "当てはまるものをすべて選べます" :
                q.type === "text" ? "書きたいことだけで大丈夫です" :
+               q.type === "pref" ? "地図をタップして、お住まいの都道府県を選べます" :
                "ひとつ選んでください";
   hint.textContent = q.required ? base : base + "。答えたくない場合は、そのまま進めます";
   wrap.appendChild(hint);
 
-  if (q.type === "text"){
+  if (q.type === "pref"){
+    buildPref(wrap, q);
+  } else if (q.type === "text"){
     const ta = document.createElement("textarea");
     ta.placeholder = "自由にご記入ください";
     ta.value = state.sel[q.id] || "";
@@ -498,6 +527,70 @@ function renderQuestion(dir){
   refreshOptions();
   updateNextLabel();
   window.scrollTo(0,0);
+}
+
+const PREF_REGIONS = [{"id": "hokkaido", "name": "北海道", "prefs": ["北海道"], "poly": "222.8,101.2 224.5,77.0 231.7,61.6 240.6,59.4 245.9,13.2 258.4,11.0 263.7,33.0 285.1,39.6 317.2,37.4 320.8,59.4 297.6,68.2 281.6,88.0 256.6,74.8 240.6,83.6 233.4,92.4", "lx": 265.5, "ly": 52.8}, {"id": "tohoku", "name": "東北", "prefs": ["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"], "poly": "228.1,105.6 238.8,99.0 247.7,103.4 253.0,121.0 256.6,143.0 256.6,169.4 240.6,176.0 238.8,198.0 215.6,198.0 212.1,182.6 213.8,173.8 221.0,154.0 221.0,132.0 222.8,118.8 221.0,110.0", "lx": 233.4, "ly": 145.2}, {"id": "kanto", "name": "関東", "prefs": ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"], "poly": "204.9,202.4 215.6,198.0 238.8,198.0 238.8,220.0 231.7,226.6 238.8,226.6 228.1,239.8 221.0,244.2 219.2,235.4 215.6,237.6 206.7,237.6 204.9,231.0 197.8,226.6 199.6,215.6 199.6,202.4", "lx": 221.0, "ly": 217.8}, {"id": "chubu", "name": "中部", "prefs": ["新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県"], "poly": "212.1,182.6 215.6,198.0 204.9,202.4 199.6,202.4 199.6,215.6 197.8,226.6 206.7,237.6 201.4,248.6 190.7,250.8 176.4,250.8 167.5,248.6 163.9,242.0 156.8,233.2 149.7,231.0 149.7,226.6 151.5,217.8 163.9,204.6 174.6,187.0 169.3,191.4 185.3,200.2 197.8,187.0 206.7,180.4", "lx": 176.4, "ly": 215.6}, {"id": "kinki", "name": "近畿", "prefs": ["三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"], "poly": "156.8,233.2 149.7,231.0 139.0,226.6 130.1,228.8 121.2,228.8 131.9,239.8 130.1,246.4 131.9,249.7 140.8,250.8 135.4,257.4 137.2,266.2 146.1,275.0 151.5,270.6 156.8,259.6 167.5,257.4 160.4,250.8 163.9,242.0", "lx": 142.6, "ly": 244.2}, {"id": "chugoku", "name": "中国", "prefs": ["鳥取県", "島根県", "岡山県", "広島県", "山口県"], "poly": "121.2,228.8 101.6,229.9 83.8,233.2 74.8,248.6 62.4,255.2 62.4,264.0 73.1,265.1 83.8,268.4 89.1,259.6 98.0,257.4 112.3,255.2 124.7,249.7 131.9,249.7 131.9,239.8", "lx": 90.9, "ly": 244.2}, {"id": "shikoku", "name": "四国", "prefs": ["徳島県", "香川県", "愛媛県", "高知県"], "poly": "80.2,277.2 89.1,270.6 98.0,264.0 112.3,257.4 128.3,259.6 126.5,268.4 119.4,281.6 108.7,279.4 98.0,290.4 89.1,290.4 80.2,281.6", "lx": 105.1, "ly": 273.9}, {"id": "kyushu", "name": "九州・沖縄", "prefs": ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"], "poly": "60.6,265.1 74.8,272.8 78.4,281.6 80.2,290.4 74.8,308.0 69.5,321.2 57.0,330.0 48.1,323.4 48.1,303.6 53.5,294.8 46.3,288.2 41.0,281.6 37.4,277.2 48.1,272.8", "lx": 60.6, "ly": 294.8}];
+const ABROAD = "海外";
+function buildPref(wrap, q){
+  const box = document.createElement("div"); box.className = "pref";
+  const NS = "http://www.w3.org/2000/svg";
+  const cur = state.sel[q.id] || "";
+  let region = (PREF_REGIONS.find(r => r.prefs.indexOf(cur) !== -1) || {}).id || "";
+
+  const mapBox = document.createElement("div"); mapBox.className = "pref-map";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "30 0 300 392");
+  svg.setAttribute("role", "group"); svg.setAttribute("aria-label", "日本地図（地方を選んでください）");
+  svg.innerHTML = '<defs><linearGradient id="prefGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A33D"/><stop offset="1" stop-color="#2F7A92"/></linearGradient></defs>';
+  PREF_REGIONS.forEach(r => {
+    const g = document.createElementNS(NS, "g");
+    const pl = document.createElementNS(NS, "polygon");
+    pl.setAttribute("points", r.poly); pl.setAttribute("class", "rg"); pl.dataset.id = r.id;
+    pl.setAttribute("tabindex", "0"); pl.setAttribute("role", "button"); pl.setAttribute("aria-label", r.name);
+    const tx = document.createElementNS(NS, "text");
+    tx.setAttribute("x", r.lx); tx.setAttribute("y", r.ly); tx.setAttribute("class", "lb"); tx.dataset.id = r.id;
+    tx.textContent = r.name === "九州・沖縄" ? "九州" : r.name;
+    pl.addEventListener("click", () => pickRegion(r.id));
+    pl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pickRegion(r.id); } });
+    g.appendChild(pl); g.appendChild(tx); svg.appendChild(g);
+  });
+  // 沖縄（地図の左下に、小さく別枠で表示。九州と同じ「九州・沖縄」として選べます）
+  const okiG = document.createElementNS(NS, "g");
+  okiG.innerHTML = '<rect class="inset" x="36" y="338" width="86" height="46" rx="10"/>' +
+    '<polygon class="rg" data-id="kyushu" points="72,356 80,351 86,354 82,362 74,365 68,362" />' +
+    '<text class="lb" data-id="kyushu" x="79" y="379" style="font-size:10px">沖縄</text>';
+  svg.appendChild(okiG);
+  svg.querySelectorAll("polygon.rg[data-id=kyushu]").forEach(el => { if (!el.hasAttribute("tabindex")) el.addEventListener("click", () => pickRegion("kyushu")); });
+  mapBox.appendChild(svg); box.appendChild(mapBox);
+
+  const step = document.createElement("p"); step.className = "pref-step"; box.appendChild(step);
+  const chips = document.createElement("div"); box.appendChild(chips);
+  const sel = document.createElement("p"); sel.className = "pref-sel"; box.appendChild(sel);
+  const abroad = document.createElement("button"); abroad.type = "button"; abroad.className = "pref-abroad"; abroad.textContent = "海外にお住まいの方はこちら";
+  abroad.addEventListener("click", () => { choose(q, ABROAD, false); region = ""; paint(); });
+  box.appendChild(abroad);
+
+  function pickRegion(id){ region = id; paint(); chips.scrollIntoView && setTimeout(() => chips.scrollIntoView({behavior:"smooth", block:"center"}), 60); }
+  function paint(){
+    const v = state.sel[q.id] || "";
+    svg.querySelectorAll(".rg").forEach(el => el.classList.toggle("on", el.dataset.id === region));
+    svg.querySelectorAll(".lb").forEach(el => el.classList.toggle("on", el.dataset.id === region));
+    const r = PREF_REGIONS.find(x => x.id === region);
+    step.textContent = r ? ("「" + r.name + "」の中から、都道府県を選んでください") : "地図で、お住まいの地方をタップしてください";
+    chips.innerHTML = ""; chips.className = r ? "pref-chips" : "";
+    if (r) r.prefs.forEach(name => {
+      const c = document.createElement("div"); c.className = "chip" + (v === name ? " sel" : ""); c.textContent = name;
+      c.setAttribute("role", "radio"); c.setAttribute("tabindex", "0");
+      const pickIt = () => { choose(q, name, false); paint(); };
+      c.addEventListener("click", pickIt);
+      c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); pickIt(); } });
+      chips.appendChild(c);
+    });
+    abroad.classList.toggle("sel", v === ABROAD);
+    sel.textContent = v ? ("選択中：" + v) : "";
+  }
+  paint();
+  wrap.appendChild(box);
 }
 
 const EXCLUSIVE = ["誰にも相談できていない","相談したことはない"];
