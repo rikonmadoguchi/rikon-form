@@ -267,6 +267,22 @@ textarea:focus{border-color:var(--teal)}
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- ヒトケアちゃん（ガイド） ---------- */
+.start-guide{justify-content:center;margin:26px 0 18px}
+.start-guide .mc{width:64px}
+.mc{display:block;height:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.guide{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.guide .mc{width:54px;flex:0 0 auto}
+.guide .bub{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;line-height:1.7;color:var(--ink)}
+.guide .bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-5px;width:10px;height:10px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+#screen-start .mc-start{width:132px;margin:0 auto 6px;animation:mcFloat 3.6s ease-in-out infinite}
+#screen-start .mc-bub{display:inline-block;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 16px;font-size:13px;color:var(--ink);margin-bottom:18px}
+#screen-start .mc-bub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;width:10px;height:10px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.mc-gate{width:112px;margin:0 auto 14px}
+.mc-done{width:120px;margin:0 auto 10px;animation:puffIn 1s .05s cubic-bezier(.22,.8,.3,1) both}
+.mc-wait{width:96px;margin:0 auto 14px;animation:mcFloat 2.6s ease-in-out infinite}
+@keyframes mcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -285,6 +301,7 @@ textarea:focus{border-color:var(--teal)}
       <span class="chip">約3分</span>
       <span class="chip">無料</span>
     </div>
+    <div class="guide start-guide"><img class="mc" src="mascot/wave.webp" alt="ヒトケアちゃん" width="64" height="64"><div class="bub">いっしょに、整理していきましょう。</div></div>
     <button class="btn-main" id="start-btn" type="button">はじめる</button>
     <p class="start-note">答えたくない質問は、無理のない範囲で大丈夫です。</p>
   </section>
@@ -320,6 +337,7 @@ textarea:focus{border-color:var(--teal)}
       <p class="gate-tap" id="gate-tap">画面をタップすると、すぐに全体が表示されます</p>
     </div>
     <div class="gate-final" id="gate-final">
+      <img class="mc mc-gate" src="mascot/check.webp" alt="" width="112" height="112">
       <h2>ここからは、お答えいただける<br>範囲で大丈夫です</h2>
       <div class="gate-text">
         <p>必須の質問は、ここまでです。<br>これから先は、任意の質問です。</p>
@@ -337,6 +355,7 @@ textarea:focus{border-color:var(--teal)}
   </section>
   <!-- 完了画面 -->
   <section class="screen" id="screen-done">
+    <img class="mc mc-done" src="mascot/bow.webp" alt="ヒトケアちゃん" width="120" height="120">
     <img class="done-logo" src="logo.png" alt="りこんの窓口" onerror="this.style.display='none'">
     <div class="done-brand">りこんの窓口</div>
     <div class="done-icon">
@@ -361,6 +380,7 @@ textarea:focus{border-color:var(--teal)}
 
   <div id="sending" role="alert" aria-live="assertive">
     <div class="box">
+      <img class="mc mc-wait" src="mascot/wait.webp" alt="" width="96" height="96">
       <div class="spin"></div>
       <h3>送信しています</h3>
       <p>回答の送信には、<br>10〜30秒ほどかかります。</p>
@@ -641,6 +661,33 @@ function updateNextLabel(){
   $("next-btn").textContent = last ? "送信する" : (!q.required && !hasAnswer(q) ? "スキップ" : "次へ");
 }
 
+
+const GUIDE = {
+  q14:["tilt","まずは、かんたんな質問からです。"],
+  q15:["tilt","ざっくりで大丈夫です。"],
+  q13:["look","地図をタップして選んでください。"],
+  q0:["tilt","ご本人でなくても大丈夫です。"],
+  q3:["hug","いくつでも選べます。"],
+  q1:["hug","無理のない範囲で大丈夫です。"],
+  q2:["hug","答えられるところだけで大丈夫です。"],
+  q4:["tilt","特に相談したいものだけで大丈夫です。"],
+  q5:["hug","今の気持ちで、選んでください。"],
+  q7:["tilt","当てはまるものを選んでください。"],
+  q8:["tilt","いなくても大丈夫です。"],
+  q9:["tilt","なくても大丈夫です。"],
+  q10:["hug","あとから変わっても大丈夫です。"],
+  q11:["hug","書けることだけで大丈夫です。"],
+  q12:["salute","これが最後の質問です。"]
+};
+function addGuide(wrap, q){
+  const g = GUIDE[q.id]; if (!g) return;
+  const d = document.createElement("div");
+  d.className = "guide";
+  d.innerHTML = '<img class="mc" src="mascot/' + g[0] + '.webp" alt="" width="54" height="54"><div class="bub"></div>';
+  d.querySelector(".bub").textContent = g[1];
+  wrap.appendChild(d);
+}
+
 function renderQuestion(dir){
   const q = QUESTIONS[state.idx];
   const total = QUESTIONS.length;
@@ -654,6 +701,7 @@ function renderQuestion(dir){
   const wrap = document.createElement("div");
   wrap.className = "q-wrap " + (dir === "back" ? "from-left" : "from-right");
 
+  addGuide(wrap, q);
   const tag = document.createElement("div");
   tag.className = "q-tag";
   tag.textContent = "QUESTION " + String(state.idx + 1).padStart(2, "0");
@@ -886,6 +934,7 @@ function showGateFinal(){
   gateMode = "final";
   gateClear();
   $("gate-seq").style.display = "none";
+  document.querySelector(".gate-orb").style.display = "none";
   $("gate-final").style.display = "flex";
 }
 
@@ -895,6 +944,7 @@ function showGate(){
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce){ gateMode = "idle"; showGateFinal(); return; }
   gateMode = "seq";
+  document.querySelector(".gate-orb").style.display = "";
   $("gate-final").style.display = "none";
   $("gate-seq").style.display = "flex";
   $("gate-tap").classList.remove("show");
