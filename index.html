@@ -121,6 +121,13 @@ body::before{
   content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
   border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
 }
+.opt-ico{
+  flex:0 0 auto;width:48px;height:48px;
+  display:flex;align-items:center;justify-content:center;
+}
+.opt-ico svg{width:46px;height:46px;display:block;overflow:visible}
+.opt-ico{border-radius:14px;overflow:hidden}
+.opt.sel .opt-ico{background:rgba(255,255,255,.65)}
 .opt-text{flex:1;min-width:0}
 .opt input[type="text"]{
   flex:1;min-width:0;border:none;border-bottom:1.5px solid #CFC8BC;background:transparent;
@@ -392,6 +399,213 @@ const QUESTIONS = [
   { id:"q12", type:"checkbox", required:false, label:"りこんの窓口を、どこでお知りになりましたか？", options:["Instagram","X（旧Twitter）","Threads（スレッズ）","検索エンジン（Google・Yahoo!など）","ホームページ","メディア・記事・特集","知人","その他"] }
 ];
 
+
+/* 選択肢のイラスト（フラット）。すべてオリジナル。外部素材・画像ファイルなし */
+const ICONS = (function(){
+const T="#2F7A92",DT="#1F4E60",O="#E8A33D",DO="#C98A3A",I="#1F2A3C",SK="#F6D2A2",LT="#9CC6D3",LO="#FBE3B8",GR="#C9D3D8",W="#fff",HAIR="#3A3F4A",GH="#B9BFC8",PALE="#E4EEF1";
+const f=v=>Math.round(v*100)/100;
+const svg=b=>'<svg viewBox="0 0 48 48" aria-hidden="true">'+b+'</svg>';
+const ln=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+(c||I)+'" stroke-width="'+(w||1.5)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(r)+'" fill="'+(c||I)+'"/>';
+const rect=(x,y,w,h,rx,c,extra)=>'<rect x="'+f(x)+'" y="'+f(y)+'" width="'+f(w)+'" height="'+f(h)+'" rx="'+f(rx)+'" fill="'+c+'" '+(extra||'')+'/>';
+const path=(d,c,extra)=>'<path d="'+d+'" fill="'+c+'" '+(extra||'')+'/>';
+const txt=(x,y,s,c,t)=>'<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="800" fill="'+c+'" text-anchor="middle" font-family="inherit">'+t+'</text>';
+const heart=(cx,cy,s,c)=>path('M'+cx+' '+f(cy+s*.62)+'C'+f(cx-s*1.35)+' '+f(cy-s*.1)+' '+f(cx-s*.75)+' '+f(cy-s*1.15)+' '+cx+' '+f(cy-s*.4)+'C'+f(cx+s*.75)+' '+f(cy-s*1.15)+' '+f(cx+s*1.35)+' '+f(cy-s*.1)+' '+cx+' '+f(cy+s*.62)+'Z',c);
+const dots3=(c)=>dot(14,24,2.6,c)+dot(24,24,2.6,c)+dot(34,24,2.6,c);
+
+/* ---- 顔 ---- */
+const MOODS={happy:["dot","","smile",1],gentle:["dot","","soft",0],calm:["dot","","flat",0],worry:["dot","worry","worry",0],
+ think:["dotUp","up","flat",0],foggy:["half","worryL","wavy",0],resolve:["dot","resolve","soft",0],relieved:["closed","","smile",1],
+ confused:["dot","worry","wavy",0],hopeful:["dotUp","","smile",1],none:["","","",0]};
+function face(cx,cy,r,m){
+  const k=r/8.5,sw=Math.max(1.1,1.5*k),M=MOODS[m||"gentle"];let s="";
+  const e=M[0];
+  if(e==="dot")s+=dot(cx-3.1*k,cy+.5*k,1.15*k)+dot(cx+3.1*k,cy+.5*k,1.15*k);
+  if(e==="dotUp")s+=dot(cx-2.6*k,cy+.1*k,1.15*k)+dot(cx+3.6*k,cy+.1*k,1.15*k);
+  if(e==="half")s+=ln('M'+f(cx-4.4*k)+' '+f(cy+.6*k)+'h'+f(2.6*k),I,sw)+ln('M'+f(cx+1.8*k)+' '+f(cy+.6*k)+'h'+f(2.6*k),I,sw);
+  if(e==="closed")s+=ln('M'+f(cx-4.4*k)+' '+f(cy+.9*k)+'q'+f(1.2*k)+' '+f(-1.6*k)+' '+f(2.4*k)+' 0',I,sw)+ln('M'+f(cx+2*k)+' '+f(cy+.9*k)+'q'+f(1.2*k)+' '+f(-1.6*k)+' '+f(2.4*k)+' 0',I,sw);
+  const b=M[1];
+  if(b==="worry"||b==="worryL"){const dy=b==="worry"?1.8:1.1;s+=ln('M'+f(cx-5*k)+' '+f(cy-1.6*k)+'L'+f(cx-2*k)+' '+f(cy-(1.6+dy)*k),I,sw*.9)+ln('M'+f(cx+5*k)+' '+f(cy-1.6*k)+'L'+f(cx+2*k)+' '+f(cy-(1.6+dy)*k),I,sw*.9)}
+  if(b==="resolve")s+=ln('M'+f(cx-5*k)+' '+f(cy-3.4*k)+'L'+f(cx-2*k)+' '+f(cy-2.4*k),I,sw*.9)+ln('M'+f(cx+5*k)+' '+f(cy-3.4*k)+'L'+f(cx+2*k)+' '+f(cy-2.4*k),I,sw*.9);
+  if(b==="up")s+=ln('M'+f(cx-4.8*k)+' '+f(cy-3*k)+'q'+f(1.6*k)+' '+f(-1.4*k)+' '+f(3.2*k)+' '+f(-.3*k),I,sw*.9)+ln('M'+f(cx+1.8*k)+' '+f(cy-4.2*k)+'q'+f(1.6*k)+' '+f(-1.4*k)+' '+f(3.2*k)+' '+f(.2*k),I,sw*.9);
+  const mo=M[2];
+  if(mo==="smile")s+=ln('M'+f(cx-3*k)+' '+f(cy+2.8*k)+'q'+f(3*k)+' '+f(3*k)+' '+f(6*k)+' 0',I,sw);
+  if(mo==="soft")s+=ln('M'+f(cx-2.4*k)+' '+f(cy+3*k)+'q'+f(2.4*k)+' '+f(2*k)+' '+f(4.8*k)+' 0',I,sw);
+  if(mo==="flat")s+=ln('M'+f(cx-2.2*k)+' '+f(cy+3.6*k)+'h'+f(4.4*k),I,sw);
+  if(mo==="worry")s+=ln('M'+f(cx-2.6*k)+' '+f(cy+4.4*k)+'q'+f(2.6*k)+' '+f(-2.4*k)+' '+f(5.2*k)+' 0',I,sw);
+  if(mo==="wavy")s+=ln('M'+f(cx-3*k)+' '+f(cy+3.8*k)+'q'+f(1.5*k)+' '+f(-1.8*k)+' '+f(3*k)+' 0t'+f(3*k)+' 0',I,sw);
+  if(M[3])s+='<g opacity=".4">'+dot(cx-5.4*k,cy+2.6*k,1.5*k,O)+dot(cx+5.4*k,cy+2.6*k,1.5*k,O)+'</g>';
+  return s;
+}
+function hairBack(cx,cy,r,st,c){
+  if(st==="long")return rect(cx-1.18*r,cy-1.12*r,2.36*r,2.7*r,1.1*r,c);
+  if(st==="bun")return dot(cx,cy-1.2*r,.42*r,c);
+  return "";
+}
+function hairFront(cx,cy,r,st,c){
+  if(st==="none"||st==="bald")return "";
+  if(st==="tuft")return ln('M'+cx+' '+f(cy-r*.95)+'q'+f(-.3*r)+' '+f(-.55*r)+' '+f(.35*r)+' '+f(-.6*r),c,Math.max(1.4,r*.2));
+  const cap='M'+f(cx-r*1.04)+' '+f(cy+.05*r)+'A'+f(r*1.04)+' '+f(r*1.04)+' 0 0 1 '+f(cx+r*1.04)+' '+f(cy+.05*r)+'Q'+f(cx+.5*r)+' '+f(cy-.78*r)+' '+f(cx-.15*r)+' '+f(cy-.62*r)+'Q'+f(cx-.75*r)+' '+f(cy-.5*r)+' '+f(cx-r*1.04)+' '+f(cy+.05*r)+'Z';
+  return path(cap,c);
+}
+function person(cx,cy,r,o){
+  o=o||{};const hair=o.hair||"short",hc=o.hc||HAIR,body=o.body||T;let s="";
+  s+=hairBack(cx,cy,r,hair,hc);
+  const top=cy+.92*r;
+  s+=path('M'+f(cx-1.5*r)+' 52V'+f(top+1.1*r)+'Q'+f(cx-1.5*r)+' '+f(top)+' '+f(cx-.55*r)+' '+f(top)+'H'+f(cx+.55*r)+'Q'+f(cx+1.5*r)+' '+f(top)+' '+f(cx+1.5*r)+' '+f(top+1.1*r)+'V52Z',body);
+  if(o.tie)s+=path('M'+f(cx-.55*r)+' '+f(top)+'L'+cx+' '+f(top+.7*r)+'L'+f(cx+.55*r)+' '+f(top)+'Z',W)+path('M'+cx+' '+f(top+.55*r)+'l'+f(-.25*r)+' '+f(.5*r)+'l'+f(.25*r)+' '+f(1.4*r)+'l'+f(.25*r)+' '+f(-1.4*r)+'l'+f(-.25*r)+' '+f(-.5*r)+'Z',o.tie);
+  s+=rect(cx-.34*r,cy+.62*r,.68*r,.6*r,.2*r,SK);
+  s+=dot(cx,cy,r,SK);
+  s+=hairFront(cx,cy,r,hair,hc);
+  if(o.mood!=="none")s+=face(cx,cy,r,o.mood);
+  if(o.glasses){const k=r/8.5;s+='<g fill="none" stroke="'+I+'" stroke-width="'+f(1.1*k)+'"><circle cx="'+f(cx-3.1*k)+'" cy="'+f(cy+.5*k)+'" r="'+f(2.7*k)+'"/><circle cx="'+f(cx+3.1*k)+'" cy="'+f(cy+.5*k)+'" r="'+f(2.7*k)+'"/><path d="M'+f(cx-.4*k)+' '+f(cy+.5*k)+'h'+f(.8*k)+'"/></g>'}
+  return s;
+}
+/* 顔なしの人型（回答を希望しない用） */
+function shadow(cx,cy,r,c){return path('M'+f(cx-1.5*r)+' 52V'+f(cy+2*r)+'Q'+f(cx-1.5*r)+' '+f(cy+.92*r)+' '+f(cx-.55*r)+' '+f(cy+.92*r)+'H'+f(cx+.55*r)+'Q'+f(cx+1.5*r)+' '+f(cy+.92*r)+' '+f(cx+1.5*r)+' '+f(cy+2*r)+'V52Z',c)+dot(cx,cy,r,c)}
+const lock=(x,y)=>rect(x-5,y-1,10,8,2,O)+ln('M'+(x-3)+' '+(y-1)+'v-2.2a3 3 0 0 1 6 0v2.2',DO,1.8)+dot(x,y+3,1,W);
+const bubble=(x,y,w,h,c,tx)=>rect(x,y,w,h,Math.min(5,h/2.4),c)+path('M'+f(tx)+' '+f(y+h-1)+'l-3 5l6.5 -4.5Z',c);
+const house=(cx,by,w,h,roof,bodyc,door)=>rect(cx-w/2,by-h,w,h,2,bodyc)+path('M'+f(cx-w/2-2)+' '+f(by-h+1.5)+'L'+cx+' '+f(by-h-w*.42)+'L'+f(cx+w/2+2)+' '+f(by-h+1.5)+'Z',roof)+rect(cx-w*.11,by-h*.5,w*.22,h*.5,1.2,door);
+const coin=(cx,cy,rx,c)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+f(rx*.42)+'" fill="'+c+'"/>';
+const stack=(cx,by,rx,c,dc,n)=>{let s="";for(let i=0;i<n;i++){const y=by-i*3.6;s+=rect(cx-rx,y-3.6,rx*2,3.6,0,dc)+coin(cx,y,rx,dc)+coin(cx,y-3.6,rx,c)}return s};
+const magn=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+PALE+'" stroke="'+c+'" stroke-width="3"/>'+ln('M'+f(x+r*.72)+' '+f(y+r*.72)+'L'+f(x+r*1.7)+' '+f(y+r*1.7),c,3.6);
+const D=[]; // 予備
+
+const NEUTRAL_BODY="#7FA9B8";
+const o={}; // 結果
+
+/* ===== q14 性別 ===== */
+o.q14={
+ "男性":svg(person(24,20,9,{body:T,hair:"short",mood:"happy"})),
+ "女性":svg(person(24,20,9,{body:O,hair:"long",hc:"#5A3B2A",mood:"happy"})),
+ "どちらとも言い切れない":svg(person(24,20,9,{body:"#7FA9B8",hair:"short",hc:"#5E6B7A",mood:"gentle"})),
+ "回答を希望しない":svg(shadow(24,20,9,GR)+lock(37,38))
+};
+/* ===== q15 年代 ===== */
+o.q15={
+ "20代以下":svg(person(24,20,9,{body:O,hair:"short",hc:"#4A3A2E",mood:"happy"})),
+ "30代":svg(person(24,20,9,{body:T,hair:"short",mood:"gentle"})),
+ "40代":svg(person(24,20,9,{body:DT,hair:"short",hc:"#4A4F5A",mood:"calm"})),
+ "50代以上":svg(person(24,20,9,{body:"#3B4A66",hair:"short",hc:GH,glasses:true,mood:"gentle"})),
+ "回答を希望しない":svg(shadow(24,20,9,GR)+lock(37,38))
+};
+/* ===== q0 誰が入力 ===== */
+o.q0={
+ "本人が入力している":svg(person(24,19,9.5,{body:T,mood:"happy"})),
+ "家族・親族が代わりに入力している":svg(person(13,16,6,{body:T,mood:"happy"})+person(35,16,6,{body:O,hair:"long",hc:"#5A3B2A",mood:"happy"})+person(24,25,5.2,{body:"#7FA9B8",hair:"tuft",mood:"happy"})),
+ "友人・知人が代わりに入力している":svg(person(15,19,7.6,{body:T,mood:"happy"})+person(33,19,7.6,{body:O,hair:"bun",hc:"#5A3B2A",mood:"happy"})+heart(24,9,3.4,"#E26D6D")),
+ "その他":svg(dots3(T))
+};
+/* ===== 気になっていること（q3・q4共通） ===== */
+const concerns={
+ "夫婦・パートナー関係（婚約・事実婚を含む）":svg(person(14,22,6.4,{body:T,mood:"gentle"})+person(34,22,6.4,{body:O,hair:"long",hc:"#5A3B2A",mood:"gentle"})+heart(24,13,4.4,"#E26D6D")),
+ "子ども":svg(person(24,21,10,{body:O,hair:"tuft",mood:"happy"})),
+ "お金":svg(stack(17,40,10,O,DO,3)+stack(33,40,8,LO,DO,2)+txt(17,23,9,DO,"¥")),
+ "住まい":svg(house(24,41,26,18,O,LO,T)),
+ "仕事・働き方":svg(rect(7,15,34,25,5,T)+path('M17 15v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3',"none",'stroke="'+DT+'" stroke-width="3"')+rect(7,25,34,2.6,0,DT)+rect(21,22.6,6,7,2,O)),
+ "心やストレス":svg(path('M12 34a8 8 0 0 1 1-15.900A10 10 0 0 1 32 16a8.500 8.500 0 0 1 3 17z',LT)+ln('M18 27q3 -4 6 0t6 0',DT,2.2)+ln('M16 40l-1.600 4M24 40l-1.600 4M32 40l-1.600 4',T,2.2)),
+ "法律・手続き":svg(rect(23,8,2.4,28,1,DT)+rect(14,38,20,3.6,1.800,DT)+rect(8,13,32,2.6,1.300,DT)+path('M8 15l-5 12h10z',T)+path('M40 15l-5 12h10z',T)+'<path d="M3 27a5 4.500 0 0 0 10 0z" fill="'+T+'"/><path d="M35 27a5 4.500 0 0 0 10 0z" fill="'+T+'"/>'),
+ "親族との関係":svg(ln('M24 16v8M13 24h22M13 24v6M35 24v6M24 24v0',T,2.2)+dot(24,12,5,O)+dot(13,33,5,T)+dot(35,33,5,T)+dot(24,33,4,LT)+ln('M24 24v5',T,2.2)),
+ "家事・育児":svg(rect(10,22,28,17,5,O)+rect(7,20,34,4,2,DO)+rect(3,25,5,3,1.500,DO)+rect(40,25,5,3,1.500,DO)+ln('M17 16q-2 -3 0 -6M24 17q-2 -3 0 -6M31 16q-2 -3 0 -6',LT,2.400)+heart(24,31,3.800,W)),
+ "DV・モラハラ":svg(path('M24 5l15 5v12c0 10-6.500 17-15 21C15.500 39 9 32 9 22V10z',T)+path('M24 9l11 3.600V22c0 8-4.800 13.500-11 17-6.200-3.500-11-9-11-17V12.600z',DT)+heart(24,23,5,W)),
+ "将来への不安":svg(path('M5 43L19 20h10l14 23z',"#8FB0BC")+ln('M24 43V36M24 32v-3',W,2.600)+path('M9 18a6 6 0 0 1 2-11.500A8 8 0 0 1 26 8a6 6 0 0 1 0 12z',LT)+txt(18,17,11,DT,"?")),
+ "その他":svg(dots3(T))
+};
+o.q3=concerns;o.q4=concerns;
+/* ===== q1 今のご自身の状態 ===== */
+o.q1={
+ "なんとなくモヤモヤしている":svg(path('M6 15a5 5 0 0 1 2-9.600A7 7 0 0 1 22 6a5 5 0 0 1 2 9z',LT)+path('M26 12a4 4 0 0 1 1.600-7.700A5.500 5.500 0 0 1 38 5a4 4 0 0 1 1.600 7z',GR)+person(24,29,8,{body:"#7FA9B8",mood:"foggy"})),
+ "誰かに話を聞いてほしい":svg(person(18,27,8,{body:T,mood:"worry"})+rect(26,5,19,14,6,O)+path('M30 18l-2 6l7 -5Z',O)+heart(35.500,12,3.400,W)),
+ "何から始めたらいいか分からない":svg(person(22,28,8.500,{body:T,mood:"think"})+txt(37,17,17,O,"?")+txt(8,13,9,LT,"?")),
+ "情報を集めたい":svg(person(19,25,8,{body:T,mood:"hopeful"})+magn(34,30,6.500,O)),
+ "今すぐ解決したいことがある":svg(person(20,26,8.500,{body:T,mood:"resolve"})+rect(37,5,6,19,3,O)+dot(40,31,3.300,O)),
+ "その他":svg(dots3(T))
+};
+/* ===== q2 パートナーとの今の関係 ===== */
+const P1=(x,cy,m,c,h)=>person(x,cy,5.8,{body:c,mood:m,hair:h||"short",hc:h==="long"?"#5A3B2A":HAIR});
+o.q2={
+ "パートナーと一緒に暮らしている":svg(path('M3 24L24 5l21 19z',O)+rect(7,23,34,22,2,LO)+P1(16,31,"happy",T)+P1(32,31,"happy",DT==="x"?T:"#E08A5A","long")),
+ "最近すれ違いが増えた":svg(P1(10,24,"calm",T)+P1(38,24,"calm","#E08A5A","long")+ln('M20 10q4 -4 8 0t0 0',LT,2)+ln('M19 16h10M19 20h10',LT,2.200)+path('M26 14l5 -3v6z',LT)),
+ "ケンカが増えている":svg(P1(10,25,"worry",T)+P1(38,25,"worry","#E08A5A","long")+path('M26 6l-7 13h5l-3 11l9 -15h-5z',O)),
+ "別居している":svg(house(11,38,16,13,T,LT,DT)+house(37,38,16,13,"#E08A5A",LO,DO)+ln('M21 36h6',GR,2.500)+dot(24,36,0,GR)),
+ "離婚について話し合っている":svg(P1(10,26,"calm",T)+P1(38,26,"calm","#E08A5A","long")+rect(16,6,13,9,4,LT)+rect(22,15,13,9,4,LO)+ln('M20 10.500h5M26 19.500h5',DT,1.600)),
+ "調停・裁判が進んでいる":svg(rect(6,36,24,5,2,DT)+path('M10 15l9-9 9 9-9 9z',O)+path('M22 23l17 17',"none",'stroke="'+DT+'" stroke-width="5" stroke-linecap="round"')+rect(33,38,12,4,2,T)),
+ "離婚後の生活について悩んでいる":svg(person(20,27,8,{body:T,mood:"worry"})+rect(30,4,15,14,6,LO)+house(37.500,16,9,6.500,O,W,T)+dot(31,21,1.500,LO)+dot(28,25,1,LO)),
+ "その他":svg(dots3(T))
+};
+/* ===== q5 離婚について、今のお気持ち ===== */
+o.q5={
+ "このままで良いのか迷っている":svg(person(22,28,8.500,{body:T,mood:"worry"})+txt(37,18,17,O,"?")),
+ "関係を改善したい":svg(person(22,27,8.500,{body:T,mood:"hopeful"})+heart(38,12,5.500,"#E26D6D")),
+ "一度距離を置きたい":svg(person(21,27,8.500,{body:T,mood:"calm"})+'<circle cx="38" cy="13" r="8" fill="'+O+'"/>'+rect(35,9,2.800,8,1,W)+rect(39.500,9,2.800,8,1,W)),
+ "離婚も選択肢として考えている":svg(rect(22,10,4,38,1.500,DT)+path('M26 12h14l5 4.500l-5 4.500H26z',O)+path('M22 26H8l-5 4.500l5 4.500h14z',T)+dot(24,9,3,DT)+txt(33,18.500,6,W,"A")+txt(15,32.500,6,W,"B")),
+ "離婚することを決めている":svg(person(21,26,9,{body:T,mood:"resolve"})+'<circle cx="38" cy="12" r="8" fill="'+O+'"/>'+ln('M33.800 12.500l3 3l5.200-6',W,3)),
+ "まだ自分でも分からない":svg(path('M4 15a5 5 0 0 1 2-9.600A7 7 0 0 1 20 6a5 5 0 0 1 2 9z',LT)+path('M26 14a5 5 0 0 1 2-9.600A7 7 0 0 1 42 5a5 5 0 0 1 2 9z',GR)+person(24,30,8,{body:"#7FA9B8",mood:"confused"})),
+ "その他":svg(dots3(T))
+};
+/* ===== q7 末子の年齢 ===== */
+o.q7={
+ "子どもはいない":svg('<circle cx="24" cy="24" r="16" fill="'+PALE+'"/>'+ln('M13 35L35 13',GR,4.500)+'<circle cx="24" cy="24" r="16" fill="none" stroke="'+GR+'" stroke-width="3"/>'),
+ "妊娠中":svg(person(19,14,8,{body:T,hair:"long",hc:"#5A3B2A",mood:"happy"})+'<circle cx="30" cy="40" r="12" fill="'+O+'"/>'+heart(30,40,4.600,W)),
+ "0〜2歳":svg(dot(24,26,15,SK)+ln('M24 11c-.5-3.500 2.500-5.500 6-4',DO,3)+dot(18.500,25,2,I)+dot(29.500,25,2,I)+'<g opacity=".4">'+dot(14,30,3,O)+dot(34,30,3,O)+'</g>'+ln('M20.500 31q3.500 3.500 7 0',I,2.400)),
+ "3〜5歳（未就学児）":svg(ln('M36 20V10',DT,1.600)+'<ellipse cx="36" cy="8" rx="5" ry="6" fill="#E26D6D"/>'+person(20,24,9.500,{body:O,hair:"short",hc:"#4A3A2E",mood:"happy"})),
+ "小学生":svg(rect(7,30,34,22,8,O)+person(24,21,9,{body:T,mood:"happy"})+ln('M16 33q-1 6 0 12M32 33q1 6 0 12',DO,2.600)),
+ "中学生":svg(person(24,21,9,{body:"#2B3C57",mood:"gentle"})+path('M24 31l-6 4 6 3 6 -3z',W)+rect(22.500,36,3,10,1.200,O)),
+ "高校生以上":svg(person(24,23,9,{body:"#2B3C57",mood:"happy",tie:"#C75B5B"})+path('M6 12l18-7 18 7-18 7z',I)+rect(14,15,20,5,2,DT,'opacity=".001"')+path('M14 15v5c2 2 6 3 10 3s8-1 10-3v-5l-10 4z',DT)+ln('M41 13v9',O,2.200)+dot(41,23.500,2,O)),
+ "その他":svg(dots3(T))
+};
+/* ===== q8 今、身近に相談できる方 ===== */
+o.q8={
+ "家族":svg(house(24,43,30,19,O,LO,T)+heart(24,25,4.800,"#E26D6D")),
+ "友人":svg(person(15,23,8,{body:T,mood:"happy"})+person(34,23,8,{body:O,hair:"long",hc:"#5A3B2A",mood:"happy"})),
+ "職場":svg(person(24,21,9.500,{body:"#2B3C57",mood:"gentle",tie:T})+rect(31,38,14,9,2,O)+path('M34.500 38v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2',"none",'stroke="'+DO+'" stroke-width="2"')),
+ "専門家":svg(person(21,22,9,{body:T,mood:"gentle",glasses:true})+rect(32,31,13,14,2.500,W,'stroke="'+O+'" stroke-width="2.500"')+ln('M35 36h7M35 40h5',O,2)),
+ "誰にも相談できていない":svg('<circle cx="24" cy="24" r="20" fill="none" stroke="'+LT+'" stroke-width="2.600" stroke-dasharray="3.500 4.500"/>'+person(24,21,8,{body:"#7FA9B8",mood:"worry"})),
+ "その他":svg(dots3(T))
+};
+/* ===== q9 専門家への相談経験 ===== */
+o.q9={
+ "相談したことはない":svg(rect(8,10,32,22,9,PALE)+path('M16 31l-3 8l9 -7z',PALE)+ln('M13 36L36 11',GR,4.200)),
+ "弁護士":svg(person(21,21,9,{body:"#2B3C57",mood:"gentle",tie:O})+rect(32,34,2,10,1,DT)+rect(28,43,10,2.500,1.200,DT)+rect(28,33,18,2,1,DT)+path('M28 35l-3 7h6z',O)+path('M46 35l-3 7h6z',O,'transform="translate(-3 0)"')),
+ "行政・自治体":svg(path('M4 18L24 5l20 13z',T)+rect(8,19,32,3.500,0,DT)+rect(11,24,5,14,1,LT)+rect(21.500,24,5,14,1,LT)+rect(32,24,5,14,1,LT)+rect(6,39,36,5,1.500,T)),
+ "カウンセラー":svg(person(18,26,8.500,{body:"#7FA9B8",hair:"long",hc:"#5A3B2A",mood:"gentle"})+rect(28,5,17,14,6,LO)+path('M32 18l-2 6l7 -5Z',LO)+heart(36.500,12,3.600,"#E26D6D")),
+ "ファイナンシャルプランナー":svg(person(19,24,8.500,{body:T,mood:"happy"})+stack(36,42,7,O,DO,2)+txt(36,29,9,DO,"¥")),
+ "民間相談窓口":svg(person(24,23,9,{body:T,mood:"happy"})+'<path d="M14 23a10 10 0 0 1 20 0" fill="none" stroke="'+I+'" stroke-width="3" stroke-linecap="round"/>'+rect(11,21,4.500,8,2,O)+rect(32.500,21,4.500,8,2,O)+ln('M35 29q0 5 -8 5',I,2)+dot(26,34,2.200,O)),
+ "その他":svg(dots3(T))
+};
+/* ===== q10 今後、実現したいこと ===== */
+o.q10={
+ "気持ちを整理したい":svg(person(23,27,8.500,{body:T,mood:"relieved"})+path('M30 9l2.200 4.800l5 .8l-3.700 3.500l1 5l-4.500-2.500l-4.500 2.500l1-5l-3.700-3.500l5-.8z',O)),
+ "関係を改善したい":svg(person(14,25,6.400,{body:T,mood:"happy"})+person(34,25,6.400,{body:O,hair:"long",hc:"#5A3B2A",mood:"happy"})+heart(24,11,5,"#E26D6D")),
+ "安心して生活したい":svg(path('M3 23L24 5l21 18z',O)+rect(7,22,34,23,2,LO)+rect(29,27,8,8,1.500,"#FFE08A")+person(18,36,6.500,{body:T,mood:"relieved"})+dot(40,9,3.500,"#FFD25A")),
+ "子どもを守りたい":svg(person(24,17,9.500,{body:T,mood:"gentle"})+person(24,33,5.500,{body:O,hair:"tuft",mood:"happy"})+heart(40,10,3.400,"#E26D6D")),
+ "お金の不安を減らしたい":svg(rect(5,14,38,28,7,T)+rect(27,23,16,10,5,DT)+dot(33,28,2.200,O)+path('M5 20q19 -14 36 0',"none",'stroke="'+DT+'" stroke-width="0"')+dot(15,10,5,O)+txt(15,14.500,7,DO,"¥")),
+ "新しい人生をスタートしたい":svg(path('M4 38a20 20 0 0 1 40 0z',O)+ln('M24 9v5M9 15l3.500 3.500M39 15l-3.500 3.500M3 28h5M40 28h5',O,3)+rect(0,38,48,10,0,T)+path('M20 48l3 -10h2l3 10z',LT,'opacity=".7"')),
+ "その他":svg(dots3(T))
+};
+/* ===== q12 りこんの窓口を知った場所（ロゴは使わず、一般的な絵） ===== */
+o.q12={
+ "Instagram":svg(rect(7,12,34,26,7,T)+path('M17 12l2-4h10l2 4z',T)+'<circle cx="24" cy="25" r="8" fill="'+W+'"/><circle cx="24" cy="25" r="5" fill="'+O+'"/>'+dot(34,18,1.800,W)),
+ "X（旧Twitter）":svg(rect(5,8,38,25,9,T)+path('M14 32l-2 9l10-8z',T)+ln('M13 17h22M13 24h14',W,3)),
+ "Threads（スレッズ）":svg(rect(4,5,28,20,8,LT)+rect(16,20,28,20,8,O)+path('M34 38l4 7l-1-8z',O)+ln('M22 28h16M22 34h10',W,3)),
+ "検索エンジン（Google・Yahoo!など）":svg(magn(20,20,12,T)+ln('M13 17q3 -5 9 -3',W,2.400)),
+ "ホームページ":svg(rect(4,8,40,32,6,W,'stroke="'+T+'" stroke-width="3"')+path('M4 14a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v3H4z',T)+dot(10,12.500,1.600,W)+dot(15.500,12.500,1.600,W)+rect(10,23,13,11,2,LT)+ln('M28 24h10M28 29h10M28 34h6',O,2.600)),
+ "メディア・記事・特集":svg(rect(7,6,34,36,5,W,'stroke="'+T+'" stroke-width="3"')+rect(12,11,14,10,2,O)+ln('M31 13h5M31 19h5M12 27h24M12 33h24M12 38h14',T,2.400)),
+ "知人":svg(person(21,24,9,{body:O,mood:"happy"})+ln('M37 18q4 -1 5 -6M33 14q6 -1 8 -7',LT,2.400)),
+ "その他":svg(dots3(T))
+};
+return o;
+})();
+
+function addIcon(row, q, opt){
+  const m = ICONS[q.id];
+  if (!m || !m[opt]) return;
+  const ico = document.createElement("span");
+  ico.className = "opt-ico";
+  ico.innerHTML = m[opt];
+  row.appendChild(ico);
+}
+
 const GATE_AFTER = 4; // この番号の質問（0始まり）に答えたあと、「ここから先は任意」画面を出す
 const OTHER = "その他";
 const params = new URLSearchParams(window.location.search);
@@ -483,6 +697,7 @@ function renderQuestion(dir){
       const ind = document.createElement("span");
       ind.className = "ind" + (q.type === "checkbox" ? " sq" : "");
       row.appendChild(ind);
+      addIcon(row, q, opt);
 
       if (opt === OTHER){
         const lab = document.createElement("span");
@@ -509,6 +724,11 @@ function renderQuestion(dir){
           t.appendChild(document.createTextNode(opt.slice(0, k)));
           t.appendChild(document.createElement("br"));
           t.appendChild(document.createTextNode(opt.slice(k)));
+        } else if (opt.indexOf("が代わりに") > 0){   // 「○○が／代わりに入力している」の位置で改行（表示のみ）
+          const j = opt.indexOf("が代わりに");
+          t.appendChild(document.createTextNode(opt.slice(0, j + 1)));
+          t.appendChild(document.createElement("br"));
+          t.appendChild(document.createTextNode(opt.slice(j + 1)));
         } else {
           t.textContent = opt;
         }
