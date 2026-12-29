@@ -301,7 +301,7 @@ textarea:focus{border-color:var(--teal)}
       <span class="chip">約3分</span>
       <span class="chip">無料</span>
     </div>
-    <div class="guide start-guide"><img class="mc" src="mascot/wave.webp" alt="ヒトケアちゃん" width="64" height="64"><div class="bub">いっしょに、整理していきましょう。</div></div>
+    <div class="guide start-guide"><img class="mc" src="mascot/wave.webp?v=2" alt="ヒトケアちゃん" width="64" height="64"><div class="bub">いっしょに、整理していきましょう。</div></div>
     <button class="btn-main" id="start-btn" type="button">はじめる</button>
     <p class="start-note">答えたくない質問は、無理のない範囲で大丈夫です。</p>
   </section>
@@ -337,7 +337,7 @@ textarea:focus{border-color:var(--teal)}
       <p class="gate-tap" id="gate-tap">画面をタップすると、すぐに全体が表示されます</p>
     </div>
     <div class="gate-final" id="gate-final">
-      <img class="mc mc-gate" src="mascot/check.webp" alt="" width="112" height="112">
+      <img class="mc mc-gate" src="mascot/check.webp?v=2" alt="" width="112" height="112">
       <h2>ここからは、お答えいただける<br>範囲で大丈夫です</h2>
       <div class="gate-text">
         <p>必須の質問は、ここまでです。<br>これから先は、任意の質問です。</p>
@@ -355,7 +355,7 @@ textarea:focus{border-color:var(--teal)}
   </section>
   <!-- 完了画面 -->
   <section class="screen" id="screen-done">
-    <img class="mc mc-done" src="mascot/bow.webp" alt="ヒトケアちゃん" width="120" height="120">
+    <img class="mc mc-done" src="mascot/bow.webp?v=2" alt="ヒトケアちゃん" width="120" height="120">
     <img class="done-logo" src="logo.png" alt="りこんの窓口" onerror="this.style.display='none'">
     <div class="done-brand">りこんの窓口</div>
     <div class="done-icon">
@@ -380,7 +380,7 @@ textarea:focus{border-color:var(--teal)}
 
   <div id="sending" role="alert" aria-live="assertive">
     <div class="box">
-      <img class="mc mc-wait" src="mascot/wait.webp" alt="" width="96" height="96">
+      <img class="mc mc-wait" src="mascot/wait.webp?v=2" alt="" width="96" height="96">
       <div class="spin"></div>
       <h3>送信しています</h3>
       <p>回答の送信には、<br>10〜30秒ほどかかります。</p>
@@ -683,7 +683,7 @@ function addGuide(wrap, q){
   const g = GUIDE[q.id]; if (!g) return;
   const d = document.createElement("div");
   d.className = "guide";
-  d.innerHTML = '<img class="mc" src="mascot/' + g[0] + '.webp" alt="" width="54" height="54"><div class="bub"></div>';
+  d.innerHTML = '<img class="mc" src="mascot/' + g[0] + '.webp?v=2" alt="" width="54" height="54"><div class="bub"></div>';
   d.querySelector(".bub").textContent = g[1];
   wrap.appendChild(d);
 }
